@@ -71,7 +71,7 @@
   const MW = '(?:meia|quinze|vinte(?: e cinco)?|trinta(?: e cinco)?|quarenta(?: e cinco)?|cinquenta(?: e cinco)?|dez|cinco|[0-5]\\d)';
   const PERIODO = '(?:\\s*,?\\s*(?:da|de|a|na|pela)\\s+(manha|madrugada|tarde|noite)\\b)?';
   const ANTES_H = '(?:\\b(?:ate|as|a|ate as|ate a|antes das|la pelas|pelas|por volta das|para as|pras)\\s+)?';
-  const FECHA = /^\s*(?:$|[\n,.;!?()\u0001:-]|(?:e|com|no|na|nos|nas|em|para|pra|pro|de|da|do|la|hoje|amanha|ate|vence|todo|toda|todos|todas|dia|que|tem|tenho|preciso|em ponto)\b)/;
+  const FECHA = /^\s*(?:$|[\n,.;!?()\u0001:-]|(?:e|com|no|na|nos|nas|em|para|pra|pro|de|da|do|la|hoje|amanha|ate|vence|todo|toda|todos|todas|dia|que|tem|tenho|preciso|em ponto|nao)\b)/;
   const NUM_SEM = { domingo: 0, segunda: 1, terca: 2, quarta: 3, quinta: 4, sexta: 5, sabado: 6 };
 
   /** Acha datas, horas, valores e repetições. Devolve os pedaços e o texto com eles cobertos por \u0001. */
@@ -175,6 +175,9 @@
     achar(`${PRE}(?:\\bdias?\\s+)?(?<![\\d/])(\\d{1,2})/(\\d{1,2})${LIGA}(\\d{1,2})/(\\d{1,2})(?![\\d/])`, (x) => ateDia(diaMes(+x[1], +x[2], null, `${x[1]}/${x[2]}`), +x[3]));
     achar(`${PRE}(?:\\bdia\\s+)?(?<![\\d/])(?!24/7\\b)(\\d{1,2})/(\\d{1,2})(?:/(\\d{4}|\\d{2}))?(?![\\d/])`, (x) => {
       if (/(parcela|prestacao|cota|parte|pagina)\s+$/.test(m.slice(0, x.index) + (/^\s/.test(x[0]) ? ' ' : '')) || /^\s*(kg|quilo|k|xicara|litro|l|duzia|copo|colher|metro|m|pacote|pote|dose)\b/.test(depoisDe(x))) return null;
+      // "sofá 4/10 R$ 230 vence dia 5": com outro dia na mesma linha e o valor ao lado, 4/10 é o número da parcela.
+      const linha = m.slice(m.lastIndexOf('\n', x.index) + 1, x.index) + ' ' + depoisDe(x).split('\n')[0];
+      if (!x[3] && +x[1] <= +x[2] && /^\s*(?:de\s+)?\u0001/.test(depoisDe(x)) && /\bdia\s+\d/.test(linha)) return null;
       return diaMes(+x[1], +x[2], x[3] && +x[3], x[0].match(/[\d/]+/)[0]);
     });
     achar(`${PRE}(?:\\bdia\\s+)?\\b(1[o\u00ba\u00b0]|${D31})\\s+de\\s+(${MESES.join('|')})\\b(?:\\s+(?:de|do ano de)\\s+(\\d{4}))?`, (x) => diaMes(inteiro(x[1].replace(/[\u00ba\u00b0]/, 'o')), MESES.indexOf(x[2]) + 1, x[3] && +x[3], x[0].replace(new RegExp('^' + PRE), '')));
@@ -202,6 +205,15 @@
       if (/^proxim/.test(x[1] || '') || x[3] === 'que vem') return data(somar(hoje, n), `entendi a ${SEMANA[w]} mais perto`.replace(/a (domingo|sábado)/, 'o $1'), { semana: w });
       return data(somar(hoje, n), null, { semana: w });
     });
+    // "sab 19h", "3a às 7h30", "qua que vem". "ter", "dom" e "2a" também são outra coisa: só valem com hora, data ou fim de frase atrás.
+    achar('\\b(?:de\\s+)?seg(?:unda)?\\s+a\\s+sex(?:ta)?\\b', () => semanal([1, 2, 3, 4, 5]));
+    achar(`${PRE}\\b(dom|seg|ter|qua|qui|sex|sab|[2-6][a\u00aa])(?:[- ]?feira|\\.)?(?![\\w\u00aa])(\\s+que vem)?`, (x) => {
+      const dep = depoisDe(x), k = x[1], so = x[0].trim() === k, forte = /^\s*,?\s*(?:$|\n|[,;!?)]|\u0001|\d{1,2}(?:\s*h|:\d)|(?:as|a)\s+\d|de manha|a noite|a tarde|cedo)/.test(dep);
+      if (!forte && (/^(ter|dom|[2-6])/.test(k) ? so || !/^\s*(?:e|com|tem)\b/.test(dep) : !FECHA.test(dep))) return null;
+      if (k === 'ter' && so && !/^\s*,?\s*(?:\d|as\s+\d|\u0001)/.test(dep)) return null;
+      const w = /\d/.test(k) ? +k[0] - 1 : ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'].indexOf(k), n = nestaSemana(w);
+      return n === 0 ? data(somar(hoje, 7), `hoje é ${SEMANA[w]}: entendi a da semana que vem`, { semana: w }) : data(somar(hoje, n), null, { semana: w });
+    });
     achar(`${PRE}\\b${semQueVem}\\b`, () => data(segundaQueVem, 'semana que vem: pus na segunda'));
     achar(`${PRE}\\b(?:fim|final|ultimo dia)\\s+d[eo]\\s+${mesQueVem}\\b`, () => { const p = somarMeses(`${A}-${dois(M)}-01`, 1, 31); return data(p, 'fim do mês que vem: pus no último dia'); });
     achar(`${PRE}\\b(?:comeco|inicio)\\s+d[eo]\\s+(?:${mesQueVem}|mes)\\b`, () => data(somarMeses(`${A}-${dois(M)}-01`, 1, 1), 'começo do mês: pus no dia 1º'));
@@ -219,7 +231,7 @@
       if (/^\s*(de|entre)\b/.test(x[0]) && !/\dh|\d:\d|entre as/.test(x[0]) && !x[6]) return null;
       const h = hora(+x[1], mn(x[2]), { periodo: x[6], exato: exata(x[1]) }); return h && hora(+x[3], mn(x[5])) ? { ...h, ate: [+x[3], mn(x[5])] } : null;
     });
-    achar('\\b(?:das|entre as)\\s+(\\d{1,2})(?:(?:h|:)(\\d{2})?)?\\s+(?:ao|ate(?: o)?|e o)\\s+meio[- ]dia\\b', (x) => { const h = hora(+x[1], mn(x[2]), { periodo: 'manha' }); return h && { ...h, ate: [12, 0] }; });
+    achar('\\b(?:das|entre(?: as)?)\\s+(\\d{1,2})(?:(?:h|:)(\\d{2})?)?\\s+(?:ao|ate(?: o)?|e(?: o)?)\\s+meio[- ]dia\\b', (x) => { const h = hora(+x[1], mn(x[2]), { periodo: 'manha' }); return h && { ...h, ate: [12, 0] }; });
     achar(`\\b(\\d{1,2})(?:h|:)(\\d{2})?\\s*(?:as|a|ate as|ate|-)\\s*(\\d{1,2})(?:h|:)(\\d{2})?\\b${PERIODO}`, (x) => { const h = hora(+x[1], mn(x[2]), { periodo: x[5], exato: exata(x[1]) }); return h && hora(+x[3], mn(x[4])) ? { ...h, ate: [+x[3], mn(x[4])] } : null; });
     achar(`${ANTES_H}(?:\\b(?:ao|no)\\s+)?\\bmeio[- ]dia(?:\\s+e\\s+(${MW}))?\\b`, (x) => hora(12, mn(x[1]), { exato: true }));
     achar(`${ANTES_H}\\bmeia[- ]noite(?:\\s+e\\s+(${MW}))?\\b`, (x) => hora(0, mn(x[1]), { exato: true, motivo: 'meia-noite: confira o dia' }));
@@ -255,6 +267,15 @@
     achar(`\\b(\\d{2,4})\\s+e\\s+(\\d{2})\\b`, (x) => (FECHA.test(depoisDe(x)) ? { que: 'num', v: +x[1] * 100 + +x[2], partido: true } : null));
     achar('(?<![\\d/])\\b(\\d{1,3}(?:\\.\\d{3})+|\\d+\\.\\d{2}|\\d+,\\d+|\\d{2,5})\\b(?![/:%,]\\d)', (x) => { const c = centavos(x[1]); return c && { que: 'num', v: c, partido: /[.,]\d{2}$/.test(x[1]) }; });
     achados.sort((a, b) => a.ini - b.ini);
+    // "quinta, não, sexta": a pessoa se corrigiu, vale a última.
+    for (let k = 1; k < achados.length; k++) {
+      const a = achados[k - 1], b = achados[k];
+      const mudou = a.que === b.que && /^(data|hora)$/.test(a.que) && /\b(?:mudou|mudaram|passou|passaram|trocou|trocaram|adiou|adiaram|foi|transferid[oa]|remarcad[oa])\s*$/.test(m.slice(0, a.ini)) && /^\s*(?:de|d[ao]|das)\b/.test(f.slice(a.ini)) && !m.slice(a.fim, b.ini).trim() && /^(?:pra|para|pro|p\/)/.test(f.slice(b.ini));
+      if (!mudou && (a.que !== b.que || !/^(data|hora|valor)$/.test(a.que) || !/^[\s,.]*(?:nao|digo|ou melhor|quer dizer|alias|opa|minto|corrigindo)(?:[\s,.]+(?:nao|e|eh|digo|melhor))?[\s,.]*$/.test(m.slice(a.fim, b.ini)))) continue;
+      cobrir(a.ini, b.fim - a.ini);
+      b.ini = a.ini; b.motivo ||= mudou ? 'mudou: fiquei com o novo' : 'você corrigiu: fiquei com o último';
+      achados.splice(--k, 1);
+    }
     return { achados, m };
   }
 
@@ -265,7 +286,7 @@
     if (/^(ir|ver|ler|dar|ter|ser|por)$/.test(w)) return w !== 'por';
     return /^[a-z]{2,}(ar|er|ir)$/.test(w) && !Lex.naoVerbo.has(w);
   }
-  const ENCHIMENTO = /^(?:(?:e|mas|so|se der|se puder|se possivel|se sobrar tempo|ai|dai|ah|oh|entao|bom|olha|tipo|ainda|tambem|tbm|depois(?! d[eoa]s?\b)|marquei|agendei|marcamos|marcaram|em seguida|alem disso|favor|por favor|pfv|pf|amor|anota ai|anota|anotar|lembrete|precisamos|preciso(?! de\b)|tenho que|tenho de|tem que|tem de|temos que|teria que|vou ter que|vou precisar|vou|vamos|quero|queria|gostaria de|eu|a gente|me lembra de|me lembre de|me lembra|lembrar de|lembra de|lembre de|lembrar|nao (?:posso |pode |podemos |vou |vai )?(?:me |se )?(?:esquecer|esquece|esqueca|esquecam)(?: d[eoa]s?)?|nao deixar de|falta(?=\s+\w+(?:ar|er|ir)\b))\b[\s,:]*)+/;
+  const ENCHIMENTO = /^(?:(?:e o seguinte|eh o seguinte|o seguinte|e|mas|ta|so|se der|se puder|se possivel|se sobrar tempo|ai|dai|ah|oh|entao|bom|olha|tipo|ainda|tambem|tbm|depois(?! d[eoa]s?\b)|marquei|agendei|marcamos|marcaram|em seguida|alem disso|favor|por favor|pfv|pf|amor|anota ai|anota|anotar|lembrete|precisamos|preciso(?! de\b)|tenho que|tenho de|tem que|tem de|temos que|teria que|vou ter que|vou precisar|vou|vamos|quero|queria|gostaria de|eu|a gente|(?:vc |voce )?me lembra(?:r)? de|me lembre de|me lembra|lembrar de|lembra de|lembre de|lembrar|nao (?:posso |pode |podemos |vou |vai )?(?:me |se )?(?:esquecer|esquece|esqueca|esquecam)(?: d[eoa]s?)?|nao deixar de|falta(?=\s+\w+(?:ar|er|ir)\b))\b[\s,:]*)+/;
   const LUGAR = '(?:super)?(?:mercado|mercadinho|padaria|farmacia|feira|acougue|hortifruti|sacolao|atacadao|atacado|shopping|loja|papelaria|deposito)';
   const COMPRA = new RegExp(`^(?:(?:(?:ir|passar|passa|dar um pulo|dar uma passada)\\s+)?(?:ao|no|na|a|pelo|pela|pro)\\s+${LUGAR}(?:\\s+(?:pra|para))?\\s+)?(?:comprar|compra|compre)\\b(?!\\s+d[oae]\\s+(?:mes|semana))\\s*`);
   const NA_LOJA = new RegExp(`\\b(?:ao|no|na|pelo|pela|pro)\\s+${LUGAR}[\\s\u0001]+$`);
@@ -306,15 +327,17 @@
     const semArt = (deQuanto ? corpo.replace(/^d[eoa]s?\s+/, '') : corpo).replace(ARTIGO, '').replace(/^(?:ultima|primeira|proxima)\s+(?=(?:parcela|prestacao|mensalidade)\b)/, ''), w0 = palavras(semArt)[0] || '', w01 = semArt.split(' ').slice(0, 3).join(' ');
     const nomeComp = Lex.compromissos.has(w0) || [...Lex.compromissos].some((c) => c.includes(' ') && (semArt + ' ').startsWith(c + ' ')) || /^happy hour/.test(w01);
     const quando = tem('data') || tem('hora') || tem('periodo') || tem('repete');
+    const num = dentro.find((a) => a.que === 'num'), numNoFim = !!num && num.v >= 1000 && !palavras(m.slice(num.fim, fim)).length;
     let tipo = null, incerto = false;
     if (COMPRA.test(corpo) || LISTA.test(cru.trim()) || (ACABOU.test(corpo) && !ehVerbo(palavras(corpo.replace(ACABOU, ''))[0])) || (/^(preciso|precisamos) de\b/.test(corpo) && produto(corpo.replace(/^\w+ de\s+/, '')))) tipo = 'compra';
     else if (PAGA.test(corpo) && !/^pagar (promessa|mico)/.test(corpo)) tipo = 'conta';
     else if ((DEVO.test(corpo) || deQuanto) && (tem('valor') || temNum)) tipo = 'conta';
     else if (ws.length && ws.every((w) => DE_CASA.test(w) || w === 'e') && VENCE_LISTA.test(m.slice(fim))) tipo = 'conta';
     else if (PIX.test(corpo) && (tem('valor') || temNum || /^(\w+\s+)?(um\s+|o\s+)?pix/.test(corpo))) tipo = 'conta';
+    else if (!verbo && /\bcobrou\b/.test(corpo) && (tem('valor') || numNoFim)) { tipo = 'conta'; incerto = 'parece conta'; }
     else if (Lex.contas.has(w0) || /^conta d[eoa]\b/.test(semArt)) tipo = 'conta';
     else if (!verbo && VENCE.test(corpo) && !Lex.venceENaoPaga.test(corpo)) tipo = 'conta';
-    else if (!verbo && Lex.contasFracas.has(w0) && (tem('valor') || ctx === 'conta' || (temNum && util.length === 1)) && !(nomeComp && tem('hora'))) tipo = 'conta';
+    else if (!verbo && Lex.contasFracas.has(w0) && (tem('valor') || ctx === 'conta' || (temNum && (util.length === 1 || numNoFim))) && !(nomeComp && tem('hora'))) tipo = 'conta';
     else if (!verbo && ctx === 'conta' && !tem('hora') && (tem('valor') || temNum)) tipo = 'conta';
     else if (verbo && !(primeira === 'jantar')) tipo = (Lex.saidas.has(verbo) && tem('hora')) || (Lex.saidasComData.has(verbo) && quando) || (/^(ir|vai)$/.test(verbo) && quando && palavras(corpo).slice(1, 4).some((w) => Lex.compromissos.has(w))) ? 'compromisso' : 'tarefa';
     else if (!nomeComp && produto(corpo) && !tem('hora') && /^\w+ (?:pr[ao]s?|para) /.test(semArt)) { tipo = 'compra'; incerto = 'parece compra'; }
@@ -340,11 +363,11 @@
     for (const x of m.matchAll(/\s(?:e|e tambem|tambem|e depois|depois|e ai|ai|dai|alem disso)(?=\s+(?!d[eoa]s?\b|que\b))/g)) if (m[x.index] !== '\n') por(x.index, x[0].length, 'e');
     // Só dentro da mesma linha: na outra, quem corta é a quebra de linha.
     // Ditado sem vírgula: verbo forte no meio da frase, ou assunto novo logo depois de uma hora ou data.
-    for (const x of m.matchAll(/(?<=[a-z0-9\u0001)"][^\S\n]+)(?:(?:preciso|tenho que|tem que|nao (?:posso )?esquecer(?: de)?|lembrar de)\s+(?=[a-z]+(?:ar|er|ir)\b)|([a-z]+)\b)/g)) {
+    for (const x of m.matchAll(/(?<=[a-z0-9\u0001)"][^\S\n]+)(?:(?:eu\s+)?(?:ainda\s+)?(?:preciso|tenho que|tem que|nao (?:posso )?esquecer(?: de)?|lembrar de)\s+(?=[a-z]+(?:ar|er|ir)\b)|([a-z]+)\b)/g)) {
       const antes = m.slice(0, x.index).match(/([a-z0-9]+|\u0001)[)"]?\s+$/), a = antes ? antes[1] : '';
       if (x[1] !== undefined && !Lex.fortes.has(x[1])) {
         const nomeSolto = Lex.produtos.has(a) && Lex.compromissos.has(x[1]) && m.slice(x.index).split(/[\n,.;]/)[0].includes('\u0001'); // "comprar pão dentista sexta"
-      if (!nomeSolto) if (a !== '\u0001' || !(Lex.compromissos.has(x[1]) || Lex.contas.has(x[1]) || Lex.contasFracas.has(x[1]) || Lex.produtos.has(x[1]))) continue;
+      if (!nomeSolto) if (a !== '\u0001' || !(Lex.compromissos.has(x[1]) || Lex.contas.has(x[1]) || Lex.contasFracas.has(x[1]) || Lex.produtos.has(x[1]) || (ehVerbo(x[1]) && x[1] !== 'ir'))) continue;
         l.push({ i: x.index, n: 0, sep: 'nome' });
         continue;
       }
@@ -353,6 +376,14 @@
       por(x.index, 0, 'junto');
     }
     for (const a of achados) if (a.que === 'data' && a.ini > 0 && /^\s+(?:tem|tenho|vai ter|vou)\b/.test(m.slice(a.fim))) l.push({ i: a.ini, n: 0, sep: 'junto' });
+    // "às 9 tem reunião com o Cláudio às 11 dentista": quem começou pela hora continua começando pela hora.
+    const horas = achados.filter((a) => a.que === 'hora');
+    for (let k = 1; k < horas.length; k++) {
+      const de = Math.max(m.lastIndexOf('\n', horas[k].ini), ...l.filter((c) => c.i < horas[k].ini && c.sep !== 'nome').map((c) => c.i + c.n), 0), antes = horas.filter((h) => h.ini >= de && h.ini < horas[k].ini);
+      if (!antes.length || palavras(m.slice(de, antes[0].ini).trimStart().replace(ENCHIMENTO, '')).length || !palavras(m.slice(antes[0].fim, horas[k].ini)).length) continue;
+      const w = palavras(m.slice(horas[k].fim))[0] || '';
+      if (/^\s+[a-z]/.test(m.slice(horas[k].fim)) && !PREP.test(w) && w !== 'e') por(horas[k].ini, 0, 'junto');
+    }
     l.sort((a, b) => a.i - b.i || b.n - a.n);
     return l.filter((c, k) => !k || c.i >= l[k - 1].i + l[k - 1].n);
   }
@@ -463,7 +494,7 @@
     do {
       antes = s;
       s = s.replace(/^[\s,.;:!?*\-\u2013\u2014\u2022)\]]+/, '').replace(/[\s,.;:*\-\u2013\u2014\u2022(\[]+$/, '').replace(/\s+([,.;:!?])/g, '$1').replace(/([:,;.])(?:\s*[,;.])+/g, '$1').replace(/\(\s*\)/g, '');
-      const f = plano(s), fim = f.match(/\s+(?:e|de|do|da|dos|das|no|na|nos|nas|em|para|pra|pro|ate|a|as|o|os|que|com|sera|vai ser|fica|ficou|passou|mudou|cai|foi|esta|marcad[oa]|as|por|ja|seja|sendo)$/);
+      const f = plano(s), fim = f.match(/\s+(?:e|de|do|da|dos|das|no|na|nos|nas|em|para|pra|pro|ate|a|as|o|os|que|com|sera|vai ser|fica|ficou|passou|mudou|cai|foi|esta|marcad[oa]|cobrou|vem|as|por|ja|seja|sendo)$/);
       if (fim) s = s.slice(0, fim.index);
     } while (s !== antes);
     return s;
@@ -481,7 +512,7 @@
   function lerCompra(t) {
     let s = t.trim().replace(/\s*\((\d[^()]*)\)$/, ' $1'), f = plano(s), quantidade = null;
     const num = (w) => (/^\d/.test(w) ? w.replace(/\s/g, '').replace('.', ',') : /^mei[oa]$/.test(w) ? w : String(inteiro(w)));
-    let x = f.match(QTD);
+    let x = /^\d+[ao\u00aa\u00ba]\s/.test(f) ? null : f.match(QTD); // "2a via" não é quantidade
     if (x && s.length > x[0].length && !/^(?:um|uma)$/.test(x[1] + (x[2] || ''))) {
       const n = num(x[1]), u = x[2] ? s.slice(f.indexOf(x[2], x[1].length), f.indexOf(x[2], x[1].length) + x[2].length) : '';
       quantidade = u ? `${n} ${u.toLowerCase()}` : /^mei/.test(n) ? null : n;
@@ -551,6 +582,7 @@
     let quantidade = null, nomes = null;
     if (tipo === 'compra') {
       t = semComeco(t, COMPRA, LISTA, COMPRA, ACABOU, /^(?:preciso|precisamos) de\s+/, /^de\s+/);
+      if (/^materia(?:l|is) escolar(?:es)?\s/.test(plano(t)) && produto(plano(t).replace(/^\S+ \S+\s+/, ''))) t = semComeco(t, /^\S+ \S+\s+/);
       nomes = produtosJuntos(t).map((n) => lerCompra(arrumarTitulo(n))).map((n) => ({ ...n, nome: arrumarTitulo(n.nome) })).filter((n) => n.nome);
       if (nomes[0]) ({ nome: t, quantidade } = nomes[0]);
     } else if (tipo === 'conta') {

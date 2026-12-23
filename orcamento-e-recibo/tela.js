@@ -248,7 +248,7 @@
     clearTimeout(relogio); estado = guardado(); tocados.clear(); montarFicha(); montarEmpresa(); desenhar();
   });
   $('caixaEmpresa').open = !estado.empresa.nome.trim();
-  new ResizeObserver(() => $('folha').style.setProperty('--z', Math.min(1, $('moldura').clientWidth / 794).toFixed(4))).observe($('moldura'));
+  new ResizeObserver(() => requestAnimationFrame(() => $('folha').style.setProperty('--z', Math.min(1, $('moldura').clientWidth / 794).toFixed(4)))).observe($('moldura'));
   tudo();
   document.fonts.ready.then(apertar);
 })();
