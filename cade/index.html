@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'wasm-unsafe-eval'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Cadê?</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 14">14</div>
+  <div class="titulo"><h1>Cadê?</h1><p>Guarda nota, garantia e documento, e acha digitando uma palavra.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button><button type="button" id="abrir-copia">Cópia e segurança</button></div>
+</div></header>
+<main>
+  <form id="procura" class="procura" role="search" novalidate>
+    <label for="q">O que você procura?</label>
+    <div class="campo-q"><input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" maxlength="260" placeholder="passaporte, geladeira"><button type="button" id="limpar-q" hidden>Limpar</button></div>
+  </form>
+  <div class="gestos" role="group" aria-label="Guardar">
+    <button type="button" id="b-foto" class="principal">Tirar foto</button>
+    <button type="button" id="b-arquivo">Escolher arquivos</button>
+    <button type="button" id="b-anotar">Anotar um lugar</button>
+  </div>
+  <p id="fala" class="so-leitor" role="status"></p>
+  <p id="andamento" class="nota" hidden></p>
+  <div id="avisos" class="pilha"></div>
+  <section id="resultado" aria-label="Resultado da procura" hidden></section>
+  <section id="comeco" class="comeco" hidden>
+    <p class="numerao">Guarde a primeira coisa.</p>
+    <p>Tire foto de uma nota fiscal ou de um documento. Ou só anote onde está, no campo de cima:</p>
+    <p class="modelo">passaporte: gaveta de cima do quarto</p>
+    <p class="fraco">Fica tudo neste navegador, sem senha: quem usa este aparelho desbloqueado pode abrir.</p>
+  </section>
+  <div id="casa" class="casa">
+    <section id="conferir" tabindex="-1" class="pilha" aria-label="Para conferir" hidden></section>
+    <section id="vencem" aria-labelledby="t-vencem" hidden></section>
+    <section id="lista" aria-labelledby="t-lista" hidden></section>
+  </div>
+  <input type="file" id="f-foto" accept="image/*" capture="environment" aria-label="Tirar foto" hidden>
+  <input type="file" id="f-arquivo" accept="image/*,application/pdf" multiple aria-label="Escolher fotos ou PDF" hidden>
+  <input type="file" id="f-copia" aria-label="Escolher a cópia" hidden>
+</main>
+<dialog id="janela" aria-labelledby="t-janela"></dialog>
+<dialog id="visor" aria-label="Foto grande"></dialog>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Nada do que você guarda sai deste aparelho. As fotos ficam sem senha neste navegador: quem usa o aparelho desbloqueado pode abrir. Se você limpar os dados do navegador, elas somem, então baixe a cópia de vez em quando.</p></footer>
+<script src="base/base.js"></script>
+<script src="nucleo.js"></script>
+<script src="copia.js"></script>
+<script src="banco.js"></script>
+<script src="exemplo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

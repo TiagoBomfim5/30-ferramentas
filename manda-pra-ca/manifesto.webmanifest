@@ -1,0 +1,1 @@
+{ "name": "Manda pra cá", "short_name": "Manda pra cá", "lang": "pt-BR", "start_url": "index.html", "scope": "./", "display": "standalone", "background_color": "#e9ecee", "theme_color": "#ffc21a", "icons": [{ "src": "icone.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }] }

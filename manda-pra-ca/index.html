@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'wasm-unsafe-eval'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Manda pra cá</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 13">13</div>
+  <div class="titulo"><h1>Manda pra cá</h1><p>Fale tudo misturado. Ela separa em compromisso, tarefa, compra e conta.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button></div>
+</div></header>
+<main>
+  <div id="avisos"></div>
+  <form id="entrada" class="bloco" novalidate>
+    <label for="fala">O que você precisa lembrar?</label>
+    <textarea id="fala" rows="3" maxlength="6000" aria-describedby="fala-erro dica" placeholder="quinta tem dentista às 3, comprar gás e pagar a internet até dia 10 de 129,90"></textarea>
+    <p id="fala-erro" class="erro-campo" hidden></p>
+    <div id="foto" hidden></div>
+    <div class="botoes">
+      <button class="principal" id="separar">Separar</button>
+      <button type="button" id="falar" hidden>Falar</button>
+      <button type="button" id="usar-foto">Usar foto ou print</button>
+      <input id="arquivo-foto" type="file" accept="image/*" hidden aria-label="Foto ou print">
+    </div>
+    <p id="dica" class="dica"></p>
+  </form>
+  <section id="novo" aria-label="O que acabou de chegar" hidden></section>
+  <div class="palco">
+    <div id="lista"></div>
+    <aside><div id="saidas"></div><div id="ajustes"></div></aside>
+  </div>
+  <input id="arquivo-copia" type="file" accept=".json,application/json" hidden aria-label="Arquivo da cópia">
+  <p id="voz" class="so-leitor" role="status"></p>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: o que você escreve e as fotos não saem deste aparelho. A exceção é o botão Falar, que usa o serviço de voz do navegador. Confira datas, horas e valores: a separação é por regras e pode errar.</p></footer>
+<script src="base/base.js"></script>
+<script src="lexico.js"></script>
+<script src="nucleo.js"></script>
+<script src="lista.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

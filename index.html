@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
 <title>30 dias, 30 ferramentas</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
 <meta name="description" content="Ferramentas gratuitas para o trabalho e o dia a dia. Abrem no navegador, sem cadastro.">
 <link rel="stylesheet" href="base/base.css">
 <link rel="stylesheet" href="vitrine.css">
@@ -12,45 +14,61 @@
 <body>
 <header class="capa"><div class="capa-dentro">
   <b aria-hidden="true">30</b>
-  <div><h1>30 dias, 30 ferramentas</h1><p>Para o trabalho e o dia a dia, feitas com ajuda de IA. 19 abrem aqui mesmo, sem cadastro, e o que você digita não sai do seu aparelho.</p></div>
+  <div><h1>30 dias, 30 ferramentas</h1><p>Para facilitar a vida de verdade, feitas com ajuda de IA. 27 abrem aqui mesmo, sem cadastro, e o que você digita não sai do seu aparelho.</p></div>
 </div></header>
 <div class="procura"><div role="search">
   <input type="search" id="busca" aria-label="Procurar ferramenta" placeholder="O que você precisa fazer?" autocomplete="off">
   <button type="button" data-tema="" aria-pressed="true">Todas</button>
-  <button type="button" data-tema="processos" aria-pressed="false">Processos</button>
-  <button type="button" data-tema="ia" aria-pressed="false">IA</button>
-  <button type="button" data-tema="conteudo" aria-pressed="false">Conteúdo</button>
-  <button type="button" data-tema="loja" aria-pressed="false">Loja</button>
-  <button type="button" data-tema="documentos" aria-pressed="false">Documentos</button>
   <button type="button" data-tema="pessoal" aria-pressed="false">Vida pessoal</button>
+  <button type="button" data-tema="casa" aria-pressed="false">Casa</button>
+  <button type="button" data-tema="dinheiro" aria-pressed="false">Dinheiro</button>
+  <button type="button" data-tema="ia" aria-pressed="false">IA</button>
+  <button type="button" data-tema="documentos" aria-pressed="false">Documentos</button>
+  <button type="button" data-tema="conteudo" aria-pressed="false">Conteúdo</button>
+  <button type="button" data-tema="loja" aria-pressed="false">Vendas</button>
+  <button type="button" data-tema="empresa" aria-pressed="false">Empresa</button>
   <span id="conta" role="status"></span>
 </div></div>
 <main>
-  <section class="grupo"><h2>Abra agora <small>Funcionam no navegador, no computador ou no celular.</small></h2>
+  <section class="grupo"><h2>Para o seu dia <small>Abrem na hora, no celular ou no computador.</small></h2>
   <ul class="quadro">
-    <li data-tema-item="loja"><a class="item" href="gerador-pix/index.html"><span class="n">6</span><span><strong>Gerador de PIX</strong><span>QR Code e copia e cola com valor, um ou vários de uma vez.</span></span></a></li>
-    <li data-tema-item="processos"><a class="item" href="estudio-de-processos/index.html"><span class="n">13</span><span><strong>Estúdio de processos</strong><span>Desenhe o processo, simule a equipe e veja onde ele trava antes de mudar na vida real.</span></span></a></li>
-    <li data-tema-item="processos"><a class="item" href="pareto/index.html"><span class="n">14</span><span><strong>Pareto na hora</strong><span>Cole as ocorrências e veja o que atacar primeiro.</span></span></a></li>
-    <li data-tema-item="processos"><a class="item" href="causa-raiz/index.html"><span class="n">15</span><span><strong>Causa raiz</strong><span>Espinha de peixe e 5 porquês, prontos para levar à reunião.</span></span></a></li>
-    <li data-tema-item="processos"><a class="item" href="plano-de-acao/index.html"><span class="n">16</span><span><strong>Plano de ação</strong><span>Notas de prioridade e 5W2H numa lista que se ordena.</span></span></a></li>
-    <li data-tema-item="processos"><a class="item" href="tempo-e-ritmo/index.html"><span class="n">17</span><span><strong>Tempo e ritmo</strong><span>Cronometre as etapas e ache o gargalo.</span></span></a></li>
-    <li data-tema-item="processos"><a class="item" href="passo-a-passo/index.html"><span class="n">18</span><span><strong>Passo a passo</strong><span>Procedimento com foto, para imprimir ou seguir no celular.</span></span></a></li>
-    <li data-tema-item="ia"><a class="item" href="montador-de-prompt/index.html"><span class="n">19</span><span><strong>Montador de prompt</strong><span>Monte um pedido completo e guarde os que funcionam.</span></span></a></li>
-    <li data-tema-item="ia"><a class="item" href="protetor-de-dados/index.html"><span class="n">20</span><span><strong>Protetor de dados</strong><span>Esconde CPF, telefone e nome antes de colar na IA, e devolve depois.</span></span></a></li>
+    <li data-tema-item="pessoal"><a class="item" href="manda-pra-ca/index.html"><span class="n">13</span><span><strong>Manda pra cá</strong><span>Fale tudo misturado: ela separa compromisso, tarefa, compra e conta.</span></span></a></li>
+    <li data-tema-item="dinheiro"><a class="item" href="assinaturas/index.html"><span class="n">15</span><span><strong>Assinaturas esquecidas</strong><span>Jogue a fatura e veja o que cobra todo mês, o que subiu e quanto dá no ano.</span></span></a></li>
+    <li data-tema-item="casa"><a class="item" href="mercado/index.html"><span class="n">16</span><span><strong>Lista do mercado</strong><span>Lembra o que falta, soma o carrinho e diz qual embalagem compensa.</span></span></a></li>
+    <li data-tema-item="pessoal"><a class="item" href="cade/index.html"><span class="n">14</span><span><strong>Cadê?</strong><span>Guarda nota, garantia e documento, e acha digitando uma palavra.</span></span></a></li>
+    <li data-tema-item="casa"><a class="item" href="jantar/index.html"><span class="n">17</span><span><strong>O que tem pra jantar?</strong><span>Toque no que tem em casa e veja o jantar que dá para fazer agora.</span></span></a></li>
+    <li data-tema-item="casa"><a class="item" href="casa-e-carro/index.html"><span class="n">7</span><span><strong>Casa e carro em dia</strong><span>O que está na hora de trocar, limpar ou pagar na casa e no carro.</span></span></a></li>
+    <li data-tema-item="pessoal"><a class="item" href="resumo-do-grupo/index.html"><span class="n">18</span><span><strong>O que eu perdi no grupo?</strong><span>Abra a conversa do WhatsApp e veja o que combinaram e o que pediram a você.</span></span></a></li>
+    <li data-tema-item="pessoal"><a class="item" href="ensaio/index.html"><span class="n">27</span><span><strong>Ensaio</strong><span>Mude o tom, desacelere e repita só o pedaço difícil da música.</span></span></a></li>
+    <li data-tema-item="dinheiro"><a class="item" href="simulador-de-parcelas/index.html"><span class="n">29</span><span><strong>Parcela sem susto</strong><span>Descubra o juro escondido na parcela.</span></span></a></li>
     <li data-tema-item="documentos"><a class="item" href="comparador-de-textos/index.html"><span class="n">21</span><span><strong>O que mudou?</strong><span>Compara duas versões e destaca valor e data que mudaram.</span></span></a></li>
-    <li data-tema-item="documentos"><a class="item" href="planilha-limpa/index.html"><span class="n">22</span><span><strong>Planilha limpa</strong><span>Acha e conserta repetido, espaço e telefone bagunçado.</span></span></a></li>
-    <li data-tema-item="conteudo"><a class="item" href="carrossel/index.html"><span class="n">23</span><span><strong>Carrossel pronto</strong><span>Cole o texto e baixe os slides do Instagram.</span></span></a></li>
+    <li data-tema-item="documentos"><a class="item" href="dias-uteis/index.html"><span class="n">30</span><span><strong>Dias úteis e prazos</strong><span>Conta prazo com feriado e leva para a sua agenda.</span></span></a></li>
+    <li data-tema-item="dinheiro"><a class="item" href="gerador-pix/index.html"><span class="n">6</span><span><strong>Gerador de PIX</strong><span>QR Code e copia e cola com valor, um ou vários de uma vez.</span></span></a></li>
+  </ul></section>
+  <section class="grupo"><h2>IA, conteúdo e documentos <small></small></h2>
+  <ul class="quadro">
+    <li data-tema-item="ia"><a class="item" href="protetor-de-dados/index.html"><span class="n">20</span><span><strong>Protetor de dados</strong><span>Esconde CPF, telefone e nome antes de colar na IA, e devolve depois.</span></span></a></li>
+    <li data-tema-item="ia"><a class="item" href="montador-de-prompt/index.html"><span class="n">19</span><span><strong>Montador de prompt</strong><span>Monte um pedido completo e guarde os que funcionam.</span></span></a></li>
     <li data-tema-item="conteudo"><a class="item" href="teleprompter/index.html"><span class="n">24</span><span><strong>Teleprompter</strong><span>Leia o roteiro na tela no ritmo da sua fala.</span></span></a></li>
     <li data-tema-item="conteudo"><a class="item" href="imagens-em-lote/index.html"><span class="n">25</span><span><strong>Imagens em lote</strong><span>Reduz, corta e renomeia várias fotos e tira a localização.</span></span></a></li>
-    <li data-tema-item="loja"><a class="item" href="arte-de-oferta/index.html"><span class="n">26</span><span><strong>Arte de oferta</strong><span>Foto e preço viram arte para feed, story e status.</span></span></a></li>
-    <li data-tema-item="loja"><a class="item" href="mensagens-whatsapp/index.html"><span class="n">27</span><span><strong>Mensagens de WhatsApp</strong><span>Uma mensagem com o nome de cada cliente, enviada por você.</span></span></a></li>
+    <li data-tema-item="conteudo"><a class="item" href="carrossel/index.html"><span class="n">23</span><span><strong>Carrossel pronto</strong><span>Cole o texto e baixe os slides do Instagram.</span></span></a></li>
+    <li data-tema-item="documentos"><a class="item" href="planilha-limpa/index.html"><span class="n">22</span><span><strong>Planilha limpa</strong><span>Acha e conserta repetido, espaço e telefone bagunçado.</span></span></a></li>
     <li data-tema-item="loja"><a class="item" href="orcamento-e-recibo/index.html"><span class="n">28</span><span><strong>Orçamento e recibo</strong><span>Documento bonito em PDF, com valor por extenso.</span></span></a></li>
-    <li data-tema-item="pessoal"><a class="item" href="simulador-de-parcelas/index.html"><span class="n">29</span><span><strong>Parcela sem susto</strong><span>Descubra o juro escondido na parcela.</span></span></a></li>
-    <li data-tema-item="documentos"><a class="item" href="dias-uteis/index.html"><span class="n">30</span><span><strong>Dias úteis e prazos</strong><span>Conta prazo com feriado e leva para a sua agenda.</span></span></a></li>
+    <li data-tema-item="loja"><a class="item" href="arte-de-oferta/index.html"><span class="n">26</span><span><strong>Arte de oferta</strong><span>Foto e preço viram arte para feed, story e status.</span></span></a></li>
+  </ul></section>
+  <section class="grupo"><h2>Para quem tem empresa <small>Extras, fora da conta das 30.</small></h2>
+  <ul class="quadro">
+    <li data-tema-item="empresa"><a class="item" href="estudio-de-processos/index.html"><span class="n">+</span><span><strong>Estúdio de processos</strong><span>Desenhe o processo, simule a equipe e veja onde ele trava antes de mudar na vida real.</span></span></a></li>
+    <li data-tema-item="empresa"><a class="item" href="pareto/index.html"><span class="n">+</span><span><strong>Pareto na hora</strong><span>Cole as ocorrências e veja o que atacar primeiro.</span></span></a></li>
+    <li data-tema-item="empresa"><a class="item" href="causa-raiz/index.html"><span class="n">+</span><span><strong>Causa raiz</strong><span>Espinha de peixe e 5 porquês, prontos para levar à reunião.</span></span></a></li>
+    <li data-tema-item="empresa"><a class="item" href="plano-de-acao/index.html"><span class="n">+</span><span><strong>Plano de ação</strong><span>Notas de prioridade e 5W2H numa lista que se ordena.</span></span></a></li>
+    <li data-tema-item="empresa"><a class="item" href="tempo-e-ritmo/index.html"><span class="n">+</span><span><strong>Tempo e ritmo</strong><span>Cronometre as etapas e ache o gargalo.</span></span></a></li>
+    <li data-tema-item="empresa"><a class="item" href="passo-a-passo/index.html"><span class="n">+</span><span><strong>Passo a passo</strong><span>Procedimento com foto, para imprimir ou seguir no celular.</span></span></a></li>
+    <li data-tema-item="empresa"><a class="item" href="mensagens-whatsapp/index.html"><span class="n">+</span><span><strong>Mensagens de WhatsApp</strong><span>Uma mensagem com o nome de cada cliente, enviada por você.</span></span></a></li>
+    <li data-tema-item="empresa"><a class="item" href="https://github.com/lyqht/mini-qr" rel="noopener noreferrer"><span class="n">+</span><span><strong>QR Code em lote</strong><span>Centenas de QR Codes a partir de uma planilha. <em>Baixe o Mini QR no GitHub.</em></span></span></a></li>
   </ul></section>
   <section class="grupo"><h2>Baixe pronto <small>Projetos de código aberto, com instalação.</small></h2>
   <ul class="quadro">
-    <li data-tema-item="loja"><a class="item" href="https://github.com/lyqht/mini-qr" rel="noopener noreferrer"><span class="n">7</span><span><strong>QR Code em lote</strong><span>Centenas de QR Codes a partir de uma planilha. <em>Baixe o Mini QR no GitHub.</em></span></span></a></li>
     <li data-tema-item="conteudo"><a class="item" href="https://github.com/sethcottle/littlelink" rel="noopener noreferrer"><span class="n">8</span><span><strong>Link na bio</strong><span>Página de links sua, sem mensalidade e sem rastreador. <em>Baixe o LittleLink no GitHub.</em></span></span></a></li>
     <li data-tema-item="loja"><a class="item" href="https://github.com/danielgatis/rembg" rel="noopener noreferrer"><span class="n">9</span><span><strong>Tirar fundo de foto</strong><span>Foto do produto em fundo branco, sem mandar para nenhum site. <em>Baixe o rembg no GitHub.</em></span></span></a></li>
     <li data-tema-item="documentos"><a class="item" href="https://github.com/microsoft/markitdown" rel="noopener noreferrer"><span class="n">10</span><span><strong>Documentos para texto</strong><span>PDF, Word e Excel viram texto que a IA lê bem. <em>Baixe o MarkItDown no GitHub.</em></span></span></a></li>

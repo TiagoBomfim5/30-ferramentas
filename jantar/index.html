@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>O que tem pra jantar?</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 17">17</div>
+  <div class="titulo"><h1>O que tem pra jantar?</h1><p>Toque no que tem em casa e veja o que dá para fazer agora.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button></div>
+</div></header>
+<div id="relogios" class="relogios" hidden></div>
+<main>
+  <div id="avisos" class="avisos"></div>
+  <nav class="abas" id="abas" aria-label="Partes da ferramenta"><a href="#hoje" id="ir-hoje">Hoje</a><a href="#semana" id="ir-semana">Semana</a></nav>
+
+  <section id="v-hoje" class="hoje">
+    <div class="pilha lado">
+      <section class="bloco despensa" id="despensa" aria-labelledby="t-despensa">
+        <div class="cabeca"><h2 id="t-despensa">Tenho em casa</h2><button type="button" id="abre-despensa" aria-expanded="true" aria-controls="despensa-dentro">Pronto</button></div>
+        <div id="resumo-despensa" class="resumo" hidden></div>
+        <div id="despensa-dentro">
+          <form id="f-escrever" class="escrever"><label for="escrever">Escreva ou toque nos botões</label>
+            <div class="junto"><input id="escrever" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="done" maxlength="400" placeholder="2 ovos, aipim, jerimum"><button type="submit">Pôr</button></div></form>
+          <div id="sugestoes" class="fichas sugestoes" hidden></div>
+          <div id="duvidas" role="alert"></div>
+          <div id="fichas"></div>
+        </div>
+        <div id="logo" class="logo" hidden></div>
+        <details id="d-sempre"><summary><span>Sempre tenho</span><small id="n-sempre"></small></summary>
+          <p class="fraco">Contam em toda receita, sem precisar marcar. Toque para ligar ou desligar.</p><div id="fichas-sempre" class="fichas"></div></details>
+      </section>
+      <details class="bloco" id="d-filtros"><summary><span>Tempo, restrições e panelas</span><small id="n-filtros"></small></summary>
+        <fieldset><legend>Tempo até</legend><div class="fichas" id="fi-tempo"></div></fieldset>
+        <fieldset><legend>Só quero</legend><div class="fichas" id="fi-tipo"></div></fieldset>
+        <fieldset><legend>Não como</legend><div class="fichas" id="fi-evita"></div>
+          <p class="fraco">O filtro olha a lista de ingredientes. Marca muda: confira sempre o rótulo. Em alergia grave, não confie só nesta página.</p></fieldset>
+        <fieldset><legend>Não tenho na cozinha</legend><div class="fichas" id="fi-eq"></div></fieldset>
+      </details>
+    </div>
+    <div class="pilha" id="resultado" tabindex="-1" aria-label="Jantares">
+      <div id="comanda" aria-live="polite"></div>
+      <div id="listas"></div>
+      <details class="bloco"><summary><span>Procurar receita pelo nome</span><small id="n-receitas"></small></summary>
+        <label for="busca">Nome ou ingrediente</label><input id="busca" type="search" autocomplete="off" maxlength="60"><div id="achadas" class="lista"></div></details>
+      <details class="bloco" id="d-memoria"><summary><span>Já fiz, cópia e limpeza</span><small id="n-fiz"></small></summary>
+        <div id="historico"></div>
+        <h3>Levar para outro aparelho</h3>
+        <p class="fraco" id="t-copia"></p>
+        <div class="linha"><button type="button" id="baixar-copia">Baixar cópia</button><label class="botao" for="trazer-copia">Trazer cópia</label><input type="file" id="trazer-copia" class="so-leitor" accept=".json,application/json"><button type="button" class="perigo" id="limpar">Limpar tudo</button></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="v-semana" class="duas" hidden></section>
+  <article id="v-receita" hidden></article>
+</main>
+<section id="v-cozinhar" class="fogao" hidden aria-label="Modo de cozinhar"></section>
+<div class="barra-baixo" id="barra-baixo" hidden></div>
+<dialog id="fiz" aria-labelledby="t-fiz"></dialog>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Nada do que você marca sai deste aparelho. Tempo de fogo muda com a panela e o tamanho do corte: confira o ponto antes de servir, e o rótulo se você tem alergia.</p></footer>
+<script src="base/base.js"></script>
+<script src="despensa.js"></script>
+<script src="receitas.js"></script>
+<script src="nucleo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

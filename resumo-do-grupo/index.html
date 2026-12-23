@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>O que eu perdi no grupo?</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 18">18</div>
+  <div class="titulo"><h1>O que eu perdi no grupo?</h1><p id="subtitulo">Abra a conversa exportada do WhatsApp e veja o que combinaram, as datas e o que pediram a você.</p></div>
+  <div class="topo-acoes"><button type="button" id="outra" hidden>Abrir outra conversa</button><button type="button" id="exemplo">Ver exemplo</button></div>
+</div></header>
+<main class="pilha">
+  <section id="entrada" class="pilha">
+    <div class="bloco abrir" id="solta">
+      <h2>Abra a conversa</h2>
+      <p id="abrir-erro" class="nota erro" role="alert" hidden></p>
+      <div class="linha">
+        <button type="button" class="principal grande" id="escolher">Abrir arquivo da conversa</button>
+        <button type="button" class="grande" id="b-colar" aria-expanded="false" aria-controls="colar">Colar mensagens</button>
+        <input type="file" id="arquivo" accept=".txt,.zip,text/plain,application/zip,application/x-zip-compressed" hidden aria-label="Arquivo da conversa">
+      </div>
+      <p class="fraco">É o arquivo .txt ou .zip que o próprio WhatsApp cria. Ele é lido aqui no aparelho e some quando você fecha a página.</p>
+      <div id="colar" hidden>
+        <label for="texto">Mensagens copiadas <small>(no WhatsApp, segure uma mensagem, marque as outras e toque em copiar)</small><textarea id="texto" rows="6" spellcheck="false" placeholder="[23/12, 10:05] Tia Neide: Renata, você traz o gelo?"></textarea></label>
+        <button type="button" class="principal" id="ler-texto">Ler mensagens</button>
+      </div>
+    </div>
+    <div id="lendo" class="bloco" hidden><p id="lendo-texto" role="status">Lendo a conversa...</p><progress id="barra" max="1" value="0" aria-label="Andamento da leitura"></progress></div>
+    <div id="lembrados"></div>
+    <details class="bloco" id="como">
+      <summary>Como exportar a conversa</summary>
+      <div class="passos">
+        <div><h3>No Android</h3><ol><li>Abra o grupo e toque nos três pontinhos, no alto.</li><li>Toque em <b>Mais</b> e em <b>Exportar conversa</b>. Escolha <b>Sem mídia</b>.</li><li>Salve em Arquivos ou no Drive. Volte aqui e toque em <b>Abrir arquivo da conversa</b>.</li></ol></div>
+        <div><h3>No iPhone</h3><ol><li>Abra o grupo e toque no nome dele, no alto.</li><li>Role até o fim e toque em <b>Exportar conversa</b>. Escolha <b>Sem mídia</b>.</li><li>Toque em <b>Salvar em Arquivos</b>. Volte aqui e toque em <b>Abrir arquivo da conversa</b>.</li></ol></div>
+      </div>
+      <p class="fraco">O nome dos botões muda um pouco de uma versão para outra. Se o grupo tem "privacidade avançada da conversa" ligada, o WhatsApp não deixa exportar.</p>
+    </details>
+  </section>
+
+  <section id="resultado" class="pilha" hidden>
+    <div class="faixa-grupo">
+      <div class="quem"><h2 id="grupo"></h2><p id="intervalo"></p></div>
+      <div class="periodo" role="group" aria-label="Desde quando" id="periodos"></div>
+      <div id="de-quando" class="linha" hidden><label for="desde">A partir de<input type="date" id="desde"></label></div>
+      <p id="ordem-aviso" class="fraco" hidden></p>
+      <div id="eu"></div>
+    </div>
+    <div class="achados">
+      <div class="placar">
+        <h2 id="achei" tabindex="-1">O que achei</h2>
+        <p id="manchete" class="manchete"></p>
+        <nav id="indice" aria-label="Ir para"></nav>
+        <div class="saidas" id="saidas"><button type="button" class="principal" id="copiar">Copiar resumo</button><button type="button" id="agenda">Baixar datas para a agenda</button><button type="button" id="ir-ia">Preparar para a IA</button></div>
+        <p class="fraco miudo">Regras simples leram a conversa. Elas erram e deixam passar: na dúvida, toque no trecho e leia em volta.</p>
+      </div>
+      <div id="secoes"></div>
+    </div>
+    <section class="bloco" id="procura">
+      <h2>Procurar na conversa inteira</h2>
+      <label for="busca">Palavra ou nome<input type="search" id="busca" autocomplete="off" placeholder="pix, sábado, carvão"></label>
+      <p id="busca-conta" class="fraco" role="status"></p>
+      <div id="busca-lista"></div>
+    </section>
+    <details class="bloco" id="ia">
+      <summary>Preparar para a IA</summary>
+      <div class="pilha">
+        <p>Monta um pedido com a conversa do período, para você colar no ChatGPT, Claude ou Gemini. Nomes, telefones, e-mails e CPF viram marcas como [NOME_1].</p>
+        <p class="nota alerta"><b>Antes de colar:</b> a conversa também é das outras pessoas. Peça licença a elas. Depois releia o texto abaixo, porque a troca pode deixar escapar nome, endereço ou algo que identifique alguém.</p>
+        <p id="ia-conta" role="status"></p>
+        <div id="ia-sobras"></div>
+        <label for="ia-texto">Pedido pronto, para conferir<textarea id="ia-texto" rows="10" readonly></textarea></label>
+        <button type="button" class="principal" id="ia-copiar">Copiar pedido</button>
+        <label for="ia-volta">Cole aqui a resposta da IA <small>para ver os nomes de volta, só nesta tela</small><textarea id="ia-volta" rows="4"></textarea></label>
+        <div id="ia-final" class="ia-final" hidden></div>
+      </div>
+    </details>
+  </section>
+
+  <details class="bloco" id="memoria">
+    <summary>O que esta página lembra</summary>
+    <p>Por grupo: o nome, quem você é, seus apelidos, até quando você leu e o que marcou como feito. <b>O texto das mensagens não é guardado.</b></p>
+    <div id="mem-lista"></div>
+    <div class="linha"><button type="button" id="mem-baixar">Baixar cópia</button><button type="button" id="mem-trazer">Trazer cópia</button><button type="button" class="perigo" id="limpar">Limpar tudo</button><input type="file" id="mem-arquivo" accept=".json,application/json" hidden aria-label="Arquivo da cópia"></div>
+    <p id="mem-aviso" class="fraco" hidden></p>
+  </details>
+</main>
+<dialog id="contexto" aria-labelledby="ctx-titulo">
+  <div class="ctx-topo"><h2 id="ctx-titulo">Conversa em volta</h2><button type="button" id="ctx-fechar">Fechar</button></div>
+  <div id="ctx-lista" tabindex="0"></div>
+</dialog>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: nada da conversa sai deste aparelho. Os links abrem o site de fora só quando você toca neles.</p></footer>
+<script src="base/base.js"></script>
+<script src="protetor.js"></script>
+<script src="leitor.js"></script>
+<script src="nucleo.js"></script>
+<script src="exemplo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

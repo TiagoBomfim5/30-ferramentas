@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: blob: data:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; media-src blob:; base-uri 'none'; form-action 'none'">
+<title>Ensaio</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 27">27</div>
+  <div class="titulo"><h1>Ensaio</h1><p>Mude o tom, desacelere e repita só o pedaço difícil da música.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button></div>
+</div></header>
+<main class="pilha">
+  <input id="arquivo" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac,.mp4" hidden aria-label="Arquivo de música">
+  <input id="arquivo-copia" type="file" accept=".json,application/json" hidden aria-label="Arquivo da cópia">
+  <p id="aviso" class="nota alerta" role="alert" hidden></p>
+
+  <section id="inicio" class="pilha" aria-label="Abrir música">
+    <div class="abrir"><button type="button" id="escolher" class="principal grande">Escolher uma música</button><p class="fraco" id="diz-abrir">MP3, M4A, WAV ou outro arquivo de som deste aparelho. A música não é enviada para lugar nenhum.</p></div>
+    <p id="lembrete" class="nota" hidden></p>
+    <div id="caderno" hidden><h2>Suas músicas</h2><ul id="musicas" class="musicas"></ul></div>
+  </section>
+
+  <section id="palco" class="palco" aria-label="Música aberta" hidden>
+    <div class="ficha">
+      <div class="nome"><h2 id="nome"></h2><p class="fraco" id="resumo"></p></div>
+      <div class="linha"><button type="button" id="guardar-som" aria-pressed="false">Guardar no aparelho</button><button type="button" id="trocar">Trocar música</button></div>
+    </div>
+    <div id="trechos" class="trechos" role="group" aria-label="Trechos"></div>
+    <form id="novo-trecho" class="novo-trecho" hidden>
+      <label for="nome-trecho">Nome do trecho<input id="nome-trecho" type="text" maxlength="40" autocomplete="off"></label>
+      <button type="submit" class="principal">Guardar</button><button type="button" id="cancelar-trecho">Cancelar</button><button type="button" id="apagar-trecho" class="perigo" hidden>Apagar trecho</button>
+    </form>
+    <div class="fita">
+      <div id="onda" class="onda"><canvas id="tela-onda" role="img" aria-label="Forma da onda da música"></canvas>
+        <div class="bandeira a" id="band-a" aria-hidden="true"><b>A</b></div><div class="bandeira b" id="band-b" aria-hidden="true"><b>B</b></div><div class="agulha" id="agulha" aria-hidden="true"></div>
+      </div>
+      <div class="regua"><span id="onde" class="onde">0:00,0</span><span id="estado" class="estado"></span><button type="button" id="zoom">Ver trecho</button></div>
+    </div>
+    <div class="mesa">
+      <div class="painel" role="group" aria-labelledby="t-tom"><h3 id="t-tom">Tom</h3>
+        <div class="giro"><button type="button" id="tom-menos" aria-label="Descer meio tom">-</button><output id="tom" class="mostrador"></output><button type="button" id="tom-mais" aria-label="Subir meio tom">+</button></div>
+        <label for="original" class="miudo">Tom original <select id="original"></select></label></div>
+      <div class="painel" role="group" aria-labelledby="t-vel"><h3 id="t-vel">Velocidade</h3>
+        <div class="giro"><button type="button" id="vel-menos" aria-label="Diminuir 5%">-</button><output id="vel" class="mostrador"></output><button type="button" id="vel-mais" aria-label="Aumentar 5%">+</button></div>
+        <input id="vel-barra" type="range" min="50" max="120" step="1" aria-label="Velocidade em porcentagem"></div>
+    </div>
+    <div class="modos" role="group" aria-label="Como repetir">
+      <label class="marca" for="repetir"><input id="repetir" type="checkbox"> Repetir</label>
+      <label class="marca" for="contar"><input id="contar" type="checkbox"> Contar 4 antes</label>
+      <label class="marca" for="subir"><input id="subir" type="checkbox"> Ir subindo</label>
+    </div>
+    <div id="op-contar" class="opcao" hidden><label for="bpm">Batidas por minuto, no andamento original<input id="bpm" type="number" inputmode="numeric" min="30" max="260"></label><button type="button" id="bater">Bater o ritmo</button><small id="diz-bpm">Com a música tocando, toque neste botão em cada batida.</small></div>
+    <div id="op-subir" class="opcao" hidden><label for="cada">Sobe 5% a cada<select id="cada"><option value="1">1 repetição</option><option value="2">2 repetições</option><option value="3">3 repetições</option><option value="4">4 repetições</option><option value="6">6 repetições</option><option value="8">8 repetições</option></select></label><small>Para em 100%.</small></div>
+    <details class="bloco" id="d-ajuste"><summary>Ajustar A e B com precisão</summary><div class="ajustes" id="ajustes"></div><p class="fraco">Com a música tocando, mexer no A volta para ele. Mexer no B toca os 2 segundos antes dele, para você ouvir a emenda.</p></details>
+    <details class="bloco" id="d-volume"><summary>Volumes e voz do centro</summary><div class="pilha">
+      <label for="v-musica">Música<input id="v-musica" type="range" min="0" max="150" value="100"></label>
+      <label for="v-clique">Contagem<input id="v-clique" type="range" min="0" max="100" value="60"></label>
+      <label class="marca" for="centro"><input id="centro" type="checkbox"> Atenuar a voz do centro</label><p class="fraco" id="diz-centro"></p></div></details>
+    <details class="bloco" id="d-gravar"><summary>Gravar minha voz por cima</summary><div class="pilha" id="gravar"></div></details>
+    <details class="bloco" id="d-nota"><summary>Nota de referência</summary><div class="pilha">
+      <div class="campos"><label for="nota">Nota<select id="nota"></select></label><label for="oitava">Oitava<select id="oitava"><option value="2">2, grave</option><option value="3">3</option><option value="4" selected>4, média</option><option value="5">5, aguda</option></select></label><label for="la">Lá 4, em hertz<input id="la" type="number" inputmode="decimal" min="400" max="480" value="440"></label></div>
+      <div class="linha"><button type="button" id="tocar-nota" aria-pressed="false">Tocar a nota</button><button type="button" id="nota-do-tom">Usar a nota do tom</button><span id="hz" class="fraco"></span></div></div></details>
+    <details class="bloco" id="d-wav"><summary>Baixar o trecho em WAV</summary><div class="pilha"><p id="diz-wav"></p><div class="linha"><button type="button" id="wav" class="principal">Baixar WAV</button><button type="button" id="wav-parar" hidden>Cancelar</button><progress id="wav-barra" max="1" value="0" hidden aria-label="Andamento do WAV"></progress></div><p class="fraco">Use música que você tem direito de usar.</p></div></details>
+    <details class="bloco so-teclado"><summary>Atalhos do teclado</summary><ul class="atalhos"><li><kbd>Espaço</kbd> tocar e pausar</li><li><kbd>Enter</kbd> voltar ao A</li><li><kbd>A</kbd> <kbd>B</kbd> marcar aqui</li><li><kbd>←</kbd> <kbd>→</kbd> 2 segundos</li><li><kbd>↑</kbd> <kbd>↓</kbd> meio tom</li><li><kbd>+</kbd> <kbd>-</kbd> velocidade</li><li><kbd>R</kbd> repetir</li><li><kbd>1</kbd> a <kbd>9</kbd> trechos guardados</li></ul></details>
+  </section>
+
+  <details class="bloco" id="d-copia"><summary>Cópia dos seus trechos</summary><div class="pilha"><p id="diz-copia"></p><div class="linha"><button type="button" id="baixar-copia">Baixar cópia</button><button type="button" id="trazer-copia">Trazer cópia</button><button type="button" id="limpar" class="perigo">Apagar tudo</button></div></div></details>
+  <p id="fala" class="so-leitor" role="status"></p>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: a música e a sua voz não saem deste aparelho. Use música que você tem direito de usar.</p></footer>
+<div id="comandos" class="comandos" role="group" aria-label="Tocar" hidden><div class="comandos-dentro">
+  <button type="button" id="marca-a"><b>A</b> aqui</button><button type="button" id="voltar">Voltar</button><button type="button" id="tocar" class="principal">Tocar</button><button type="button" id="marca-b"><b>B</b> aqui</button>
+</div></div>
+<script src="base/base.js"></script>
+<script src="nucleo.js"></script>
+<script src="motor.js"></script>
+<script src="som.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

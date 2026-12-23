@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Assinaturas esquecidas</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 15">15</div>
+  <div class="titulo"><h1>Assinaturas esquecidas</h1><p>Jogue a fatura do cartão ou o extrato e veja o que cobra todo mês.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button></div>
+</div></header>
+<main class="palco">
+  <div id="avisos"></div>
+  <section id="porta" class="porta" aria-label="Trazer fatura ou extrato">
+    <div class="porta-dentro">
+      <p id="convite" class="convite">Escolha as faturas dos últimos 3 ou 4 meses, todas de uma vez.</p>
+      <div class="linha">
+        <label class="botao principal arquivo" for="arquivos"><span id="rotulo-arquivos">Escolher faturas</span><input id="arquivos" type="file" multiple></label>
+        <button type="button" id="abrir-colar" aria-expanded="false" aria-controls="colar">Colar texto</button>
+      </div>
+      <p class="fraco tipos">PDF, CSV ou OFX do banco. Nada sai deste aparelho.</p>
+      <div id="colar" hidden>
+        <label for="texto">Cole os lançamentos<textarea id="texto" rows="5" spellcheck="false" placeholder="05/11 NETFLIX.COM 55,90"></textarea></label>
+        <div class="linha"><button type="button" id="ler-texto" class="principal">Ler texto</button><p id="texto-erro" class="erro-campo" role="alert"></p></div>
+      </div>
+      <details id="ajuda-banco"><summary>Onde baixo isso no meu banco?</summary>
+        <ul>
+          <li>No aplicativo ou no site, abra a <strong>fatura do cartão</strong> de cada mês e procure exportar, compartilhar ou baixar. O PDF que chega por e-mail também serve.</li>
+          <li>Para a conta, abra o <strong>extrato</strong>, escolha os últimos 90 dias e exporte em CSV ou OFX. Se só tiver PDF, serve.</li>
+          <li>Excel (.xls, .xlsx) não abre aqui. Salve a planilha como CSV.</li>
+        </ul>
+      </details>
+      <p id="outro-aparelho" class="fraco">Já usa em outro aparelho? <button type="button" id="trazer" class="quieto">Trazer cópia</button></p>
+      <input id="trazer-arquivo" class="so-leitor" type="file" accept=".json,application/json" tabindex="-1" aria-label="Arquivo da cópia">
+    </div>
+  </section>
+  <div id="fila" class="pilha"></div>
+  <div id="resultado"></div>
+  <p id="fala" class="so-leitor" role="status"></p>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet. O extrato é lido na memória e some quando você fecha a página. Ficam guardados neste navegador só as suas decisões e o resumo de cada assinatura: nome, valor e datas das cobranças dela.</p></footer>
+<script src="base/base.js"></script>
+<script src="servicos.js"></script>
+<script src="leitor.js"></script>
+<script src="nucleo.js"></script>
+<script src="exemplo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Lista do mercado</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 16">16</div>
+  <div class="titulo"><h1>Lista do mercado</h1><p>Lembra do que falta, soma o carrinho e diz qual embalagem compensa.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button></div>
+</div></header>
+<main>
+  <div class="abas" role="tablist" aria-label="Partes da ferramenta">
+    <button type="button" role="tab" id="aba-lista" aria-controls="p-lista" aria-selected="true">Lista</button>
+    <button type="button" role="tab" id="aba-compensa" aria-controls="p-compensa" aria-selected="false">Qual compensa?</button>
+    <button type="button" role="tab" id="aba-precos" aria-controls="p-precos" aria-selected="false">Preços</button>
+  </div>
+  <div id="avisos"></div>
+
+  <section id="p-lista" role="tabpanel" aria-labelledby="aba-lista">
+    <div id="passo-compra" hidden></div>
+    <div class="palco">
+      <div class="lado">
+        <form id="juntar" novalidate>
+          <label for="novo">O que está faltando?</label>
+          <div class="entrada"><input id="novo" type="text" autocomplete="off" enterkeyhint="done" maxlength="2000" placeholder="arroz, feijão e 2 leite" aria-describedby="novo-erro"><button class="principal">Juntar</button></div>
+          <p id="novo-erro" class="erro-campo" hidden></p>
+          <div id="completa" class="fichas" aria-label="Sugestões"></div>
+        </form>
+        <div id="hora"></div>
+      </div>
+      <div id="itens"></div>
+    </div>
+    <div id="lembrete"></div>
+    <div id="barra" class="barra-pe" hidden></div>
+  </section>
+
+  <section id="p-compensa" role="tabpanel" aria-labelledby="aba-compensa" hidden>
+    <div class="duas embalagens">
+      <form id="opcoes" novalidate></form>
+      <div id="r-compensa" aria-live="polite"></div>
+      <div id="mais-opcoes"></div>
+    </div>
+  </section>
+
+  <section id="p-precos" role="tabpanel" aria-labelledby="aba-precos" hidden>
+    <div class="duas">
+      <div class="pilha"><div id="precos"></div></div>
+      <div class="pilha"><div id="compras"></div><div id="ajustes"></div></div>
+    </div>
+  </section>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: nada do que você digita sai deste aparelho, a não ser a lista que você mesmo mandar.</p></footer>
+<script src="base/base.js"></script>
+<script src="produtos.js"></script>
+<script src="nucleo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

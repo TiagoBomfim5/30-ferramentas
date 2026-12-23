@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Casa e carro em dia</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 7">7</div>
+  <div class="titulo"><h1>Casa e carro em dia</h1><p>Mostra o que está na hora de trocar, limpar ou pagar, e lembra quando você fez.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button></div>
+</div></header>
+<main class="pilha">
+  <div id="avisos" class="pilha"></div>
+
+  <section id="comeco" class="comeco" hidden></section>
+
+  <div id="uso" class="pilha" hidden>
+    <div class="abas" role="tablist" aria-label="Partes da ferramenta">
+      <button type="button" role="tab" id="aba-fazer" aria-controls="p-fazer" aria-selected="true">O que fazer</button>
+      <button type="button" role="tab" id="aba-historico" aria-controls="p-historico" aria-selected="false" tabindex="-1">Histórico</button>
+      <button type="button" role="tab" id="aba-itens" aria-controls="p-itens" aria-selected="false" tabindex="-1">Meus itens</button>
+    </div>
+    <section id="p-fazer" role="tabpanel" aria-labelledby="aba-fazer">
+      <div id="filtro" class="linha filtro"></div>
+      <div class="painel">
+        <div id="agora" class="pilha"></div>
+        <div id="lado" class="pilha"></div>
+        <div id="resto" class="pilha"></div>
+      </div>
+    </section>
+    <section id="p-historico" role="tabpanel" aria-labelledby="aba-historico" class="pilha" hidden></section>
+    <section id="p-itens" role="tabpanel" aria-labelledby="aba-itens" class="pilha" hidden></section>
+  </div>
+
+  <section id="folha" hidden></section>
+  <input type="file" id="arquivo" accept=".json,application/json" aria-label="Escolher a cópia" hidden>
+</main>
+<dialog id="janela" aria-labelledby="janela-titulo"></dialog>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Os intervalos são um ponto de partida comum: confira o manual de cada coisa. Nada do que você anota sai deste aparelho.</p></footer>
+<script src="base/base.js"></script>
+<script src="nucleo.js"></script>
+<script src="catalogo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>
