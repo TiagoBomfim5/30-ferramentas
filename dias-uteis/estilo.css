@@ -1,0 +1,56 @@
+.mesa { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "pedido resposta" "regras resposta" "regras calendario"; grid-template-rows: auto auto 1fr; gap: 16px 20px; align-items: start; }
+.pedido { grid-area: pedido; } .regras { grid-area: regras; } .resposta { grid-area: resposta; } .calendario { grid-area: calendario; }
+.pilha > p, .pilha > .marca { margin: 0; }
+select { height: 44px; } input:not([type=checkbox]) { height: 44px; } label.marca { min-height: 40px; }
+.campos:has(.erro-campo) { align-items: start; }
+.erro-campo { display: block; color: var(--erro); font-weight: 500; font-size: .9rem; margin-top: 4px; }
+.acoes { margin-top: 12px; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Folhinha de parede: a folha do dia, com o picote em cima */
+.folhinha { background: var(--bloco); border: 2px solid var(--texto); border-radius: 6px; text-align: center; overflow: hidden; }
+.folhinha .cabeca { background: var(--texto); color: var(--bloco); padding: 12px 16px 14px; font-size: clamp(1.25rem, 3vw, 1.7rem); font-weight: 700; font-stretch: 88%; line-height: 1.1; }
+.folhinha .cabeca::first-letter { text-transform: uppercase; }
+.folhinha .picote { height: 12px; background: radial-gradient(circle at 10px 0, var(--texto) 5px, transparent 5.5px) 0 0 / 20px 12px repeat-x; }
+.folhinha .numero { margin: 0; font-size: clamp(7.5rem, 18vw, 10.5rem); line-height: .86; font-weight: 800; font-stretch: 72%; letter-spacing: -.03em; font-variant-numeric: tabular-nums; padding: 10px 12px 12px; }
+.folhinha .semana { margin: 0; font-size: clamp(1.3rem, 3.4vw, 1.9rem); font-weight: 700; font-stretch: 88%; line-height: 1.15; }
+.folhinha .porque { margin: 6px auto 0; padding: 0 20px; color: var(--fraco); max-width: 52ch; text-wrap: balance; }
+.folhinha .nota { margin: 14px 18px 0; text-align: left; }
+.conta { display: flex; margin: 18px 0 0; border-top: 2px solid var(--texto); }
+.conta div { flex: 1 1 0; min-width: 0; padding: 10px 8px 12px; } .conta div + div { border-left: 1px solid var(--linha); }
+.conta dt { color: var(--fraco); font-size: .95rem; line-height: 1.25; } .conta dd { margin: 0; font-size: 1.8rem; line-height: 1.1; font-weight: 750; font-stretch: 85%; font-variant-numeric: tabular-nums; }
+.conta div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.pulados { margin: 0; padding: 12px 18px 14px; border-top: 1px solid var(--linha); text-align: left; }
+.resumo-v { font-size: clamp(1.4rem, 3.4vw, 2.1rem); line-height: 1.15; font-weight: 750; font-stretch: 85%; margin: 0 0 12px; text-wrap: balance; }
+.vence { border: 2px solid var(--texto); border-radius: 6px; background: var(--bloco); padding: 18px; }
+.vence .rolagem { max-height: 640px; overflow-y: auto; } .vence td { vertical-align: middle; } .vence td small { display: inline-block; } .vence td b { margin-right: 8px; font-size: 1.15rem; font-stretch: 88%; white-space: nowrap; }
+.vence td:nth-child(2) { white-space: nowrap; } .vence tr.mudou td:nth-child(2) { color: var(--fraco); text-decoration: line-through; }
+
+.locais, .datas { list-style: none; margin: 0 0 12px; padding: 0; }
+.locais li { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--linha); } .locais li > span { flex: 1 1 150px; min-width: 0; overflow-wrap: anywhere; } .locais small { display: block; }
+.datas li { display: grid; grid-template-columns: 3.6em 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--linha); font-variant-numeric: tabular-nums; } .datas b { font-weight: 700; } .datas small { display: block; }
+.ano { margin: 4px 0 10px; } .ano strong { min-width: 3.4em; text-align: center; font-size: 1.15rem; }
+details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: flex; align-items: center; margin-top: 8px; } details summary::before { content: "+"; width: 1.2em; font-weight: 700; } details[open] > summary::before { content: "-"; }
+
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 16px; } .legenda span { display: inline-flex; align-items: center; gap: 7px; }
+.legenda i { width: 20px; height: 20px; border-radius: 3px; flex: none; }
+.meses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 24px 28px; }
+.meses.poucos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); } .mes:only-child { max-width: 440px; }
+.mes { min-width: 0; } .mes table { table-layout: fixed; border-collapse: separate; border-spacing: 2px; }
+.mes caption { text-align: left; font-weight: 700; font-stretch: 90%; font-size: 1.05rem; padding: 0 2px 6px; } .mes caption::first-letter { text-transform: uppercase; }
+.mes th { text-align: center; font-size: .8rem; font-weight: 550; color: var(--fraco); padding: 2px 0; border: 0; }
+.mes td { text-align: center; padding: 3px 0 0; height: 42px; border: 0; border-radius: 3px; line-height: 1.1; font-weight: 550; }
+.mes td small { display: block; font-size: .72rem; line-height: 1.1; color: inherit; font-weight: 500; min-height: 1.1em; }
+.mes .fora { color: var(--fraco); font-weight: 400; } .mes .folga { color: var(--fraco); font-weight: 400; background: var(--campo); }
+.q-conta { background: var(--realce); } .q-feriado { background: var(--erro-fundo); color: var(--erro); box-shadow: inset 0 -3px 0 var(--erro); }
+.q-inicio { box-shadow: inset 0 0 0 2px var(--texto); } .q-fim { background: var(--faixa); color: var(--sobre-faixa); } .mes .q-fim { font-weight: 800; color: var(--sobre-faixa); }
+.mes .q-inicio { font-weight: 800; }
+.mes ul { list-style: none; margin: 6px 2px 0; padding: 0; font-size: .9rem; color: var(--fraco); } .mes li b { color: var(--erro); display: inline-block; min-width: 1.6em; }
+#todos { margin-top: 16px; }
+@media (max-width: 860px) { .mesa { grid-template-columns: minmax(0, 1fr); grid-template-areas: "pedido" "resposta" "regras" "calendario"; grid-template-rows: none; } }
+@media (max-width: 640px) {
+  .abas { display: grid; grid-template-columns: repeat(3, 1fr); } .abas button { padding: 6px 4px; font-size: .95rem; line-height: 1.2; }
+  .pedido .campos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .locais li > span { flex-basis: 100%; }
+  .vence { padding: 14px; } .vence th, .vence td { padding: 7px 5px; } .conta dd { font-size: 1.5rem; }
+}

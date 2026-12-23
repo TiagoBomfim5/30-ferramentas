@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Plano de ação</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 16">16</div>
+  <div class="titulo"><h1>Plano de ação</h1><p>Dê nota aos problemas, veja qual vem primeiro e diga quem faz o quê, até quando.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button></div>
+</div></header>
+<main class="pilha">
+  <div class="barra">
+    <label class="nome-plano nao-imprime">Nome do plano <input id="titulo" maxlength="120" autocomplete="off" placeholder="Exemplo: Melhorar as entregas"></label>
+    <button type="button" class="principal nao-imprime" id="novo">Adicionar problema</button>
+  </div>
+  <div class="so-impressao"><h1 id="titulo-impresso"></h1><p id="data-impressa"></p></div>
+  <dl id="resumo" class="resumo" hidden></dl>
+  <ol id="lista" class="lista"></ol>
+  <div id="vazio" class="vazio"><p>Nenhum problema ainda. Adicione o primeiro, ou abra o exemplo para ver como fica.</p></div>
+  <div class="linha nao-imprime acoes">
+    <button type="button" id="imprimir">Imprimir</button>
+    <button type="button" id="csv">Baixar planilha (CSV)</button>
+    <button type="button" id="salvar">Salvar plano</button>
+    <button type="button" id="abrir">Abrir plano</button>
+    <input type="file" id="arquivo" accept=".json,application/json" aria-label="Arquivo do plano" hidden>
+    <button type="button" class="perigo" id="limpar">Limpar tudo</button>
+  </div>
+  <details class="nao-imprime bloco"><summary>O que significa cada nota</summary><div class="rolagem" id="regua" tabindex="0" role="region" aria-label="Significado das notas"></div>
+    <p class="fraco">A nota final multiplica as três: vai de 1 a 125. No empate, vem antes o mais grave, depois o mais urgente, depois o de prazo mais perto.</p></details>
+</main>
+<div id="desfazer" class="desfazer nao-imprime" role="status" hidden></div>
+<dialog id="janela" aria-labelledby="titulo-janela"><form id="ficha" method="dialog" novalidate></form></dialog>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: nada do que você digita sai deste aparelho. Fica guardado só neste navegador: use "Salvar plano" para ter uma cópia. A nota ajuda a escolher, mas risco à segurança de alguém vem antes de qualquer nota.</p></footer>
+<script src="base/base.js"></script>
+<script src="nucleo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

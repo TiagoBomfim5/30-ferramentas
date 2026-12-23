@@ -1,0 +1,58 @@
+/* Bancada de conserto: placar em cima, caixas de escolha à esquerda, tabela riscada à direita. */
+.entrada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 24px; }
+.entrada > .nota, .entrada > details { grid-column: 1 / -1; margin: 0; }
+.soltar { border: 2px dashed var(--linha); border-radius: 6px; padding: 28px 20px; display: grid; justify-items: start; align-content: center; gap: 8px; }
+.soltar h2, .soltar p { margin: 0; }
+.entrada.solta .soltar { border-color: var(--acao); background: var(--realce); }
+.colar { display: grid; gap: 8px; } .colar textarea { min-height: 128px; } .colar button { justify-self: start; }
+.xlsx summary { cursor: pointer; min-height: 32px; color: var(--acao); font-weight: 550; } .xlsx ol { margin: 6px 0 0; padding-left: 22px; }
+
+.placar { display: flex; flex-wrap: wrap; background: var(--bloco); border: 1px solid var(--linha); border-radius: 6px; }
+.placar p { margin: 0; padding: 12px 22px 14px; flex: 1 1 auto; border-right: 1px solid var(--linha); }
+.placar p:last-child { border-right: 0; }
+.placar b { display: block; font-size: 2.5rem; line-height: 1.05; font-weight: 800; font-stretch: 78%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.placar .feito b { color: var(--certo); } .placar .falta b { color: var(--alerta); }
+.ficha { margin: 0; display: flex; flex-wrap: wrap; gap: 0 20px; align-items: center; }
+.ficha .marca { color: var(--texto); }
+
+.oficina { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px; align-items: start; }
+.cabeca { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.cabeca h2 { margin: 0; }
+.coluna { border-top: 1px solid var(--linha); padding: 12px 0; }
+.coluna-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
+.coluna h3 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.coluna-topo select { width: auto; max-width: 158px; margin: 0; padding: 5px 6px; min-height: 40px; font-size: .9rem; color: var(--fraco); flex: none; }
+.conserto { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 10px; align-items: center; min-height: 40px; padding: 4px 0; cursor: pointer; font-weight: 400; }
+.conserto b { font-variant-numeric: tabular-nums; }
+.conserto .amostra { grid-column: 2 / -1; font-size: .88rem; color: var(--fraco); overflow-wrap: anywhere; line-height: 1.35; }
+.amostra del { color: var(--erro); } .amostra ins { color: var(--certo); text-decoration: none; font-weight: 600; }
+.escolha { margin: 2px 0 8px 28px; font-size: .92rem; font-weight: 400; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.escolha select, .escolha input:not([type=checkbox], [type=radio], [type=range], [type=color], [type=file]) { min-height: 40px; margin: 0; width: auto; flex: 1 1 130px; min-width: 0; padding: 6px 8px; }
+.escolha.pede select { border-color: var(--alerta); background: var(--alerta-fundo); }
+.aviso { margin: 4px 0; padding: 6px 10px; border-left: 4px solid var(--faixa); font-size: .92rem; line-height: 1.4; }
+.aviso small { display: block; }
+.coluna.limpa { padding: 6px 0; } .coluna.limpa .coluna-topo { margin: 0; }
+.limpas summary { cursor: pointer; padding: 10px 0; border-top: 1px solid var(--linha); min-height: 40px; }
+
+.lado-tabela { display: grid; gap: 16px; position: sticky; top: 12px; min-width: 0; }
+.previa .rolagem { max-height: clamp(300px, 56vh, 620px); overflow: auto; overscroll-behavior: contain; border: 1px solid var(--linha); }
+#tabela { font-size: .92rem; }
+#tabela th { position: sticky; top: 0; background: var(--campo); z-index: 1; white-space: nowrap; }
+#tabela td { max-width: 240px; min-width: 60px; overflow-wrap: break-word; padding: 6px 10px; line-height: 1.35; white-space: pre-line; }
+#tabela td.curto { white-space: nowrap; }
+#tabela .n { color: var(--fraco); text-align: right; min-width: 0; font-size: .82rem; }
+#tabela del, .legenda del { display: block; color: var(--erro); font-size: .86rem; }
+#tabela ins, .legenda ins { display: block; text-decoration: none; font-weight: 650; color: var(--certo); background: var(--certo-fundo); padding: 0 4px; margin: 0 -4px; border-radius: 2px; width: fit-content; }
+#tabela td mark, .legenda mark { background: var(--alerta-fundo); color: var(--alerta); box-shadow: inset 0 -2px var(--faixa); padding: 0 4px; margin: 0 -4px; border-radius: 2px; }
+#tabela tr.fora td { background: var(--erro-fundo); text-decoration: line-through; color: var(--erro); }
+#tabela tr.fora td.n { text-decoration: none; white-space: nowrap; }
+.ponto { color: var(--erro); background: var(--erro-fundo); }
+.paginas { justify-content: space-between; margin-top: 10px; }
+.legenda { display: flex; gap: 6px 18px; flex-wrap: wrap; margin: 10px 0 0; } .legenda del, .legenda ins { display: inline; margin: 0; } .legenda mark { margin: 0; }
+.baixar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .baixar p { margin: 0; flex: 1 1 100%; } .baixar .principal { min-height: 48px; padding: 8px 22px; }
+@media (max-width: 960px) { .oficina { grid-template-columns: minmax(0, 1fr); } .lado-tabela { position: static; } }
+@media (max-width: 640px) {
+  .entrada { grid-template-columns: minmax(0, 1fr); } .soltar { padding: 18px 14px; }
+  .placar p { flex: 1 1 50%; padding: 10px 14px; border-bottom: 1px solid var(--linha); } .placar p:nth-child(2n) { border-right: 0; } .placar p:nth-last-child(-n+2) { border-bottom: 0; } .placar b { font-size: 2rem; }
+  .baixar button { flex: 1 1 100%; }
+}

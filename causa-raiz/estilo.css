@@ -1,0 +1,21 @@
+.cabeca { display: grid; gap: 10px; }
+.problema input { font-size: 1.15rem; font-weight: 600; background: var(--bloco); }
+.desenho { padding: 18px; }
+.desenho svg { display: block; width: 100%; height: auto; }
+.dica { margin: 0 0 12px; }
+.grupos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; }
+.grupo { border: 0; margin: 0; padding: 0; min-width: 0; }
+.grupo input { font-weight: 700; margin: 0; border-color: transparent transparent var(--linha); border-radius: 4px 4px 0 0; }
+.grupo input:hover { border-color: var(--linha); }
+.grupo textarea { margin-top: 6px; min-height: 100px; }
+.escada { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px; align-items: start; }
+.escada textarea { min-height: 62px; height: 62px; }
+.elos { list-style: none; margin: 0 0 14px; padding: 0; }
+.elos li { display: flex; gap: 8px 20px; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+.elos p { margin: 0; min-width: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+.elos fieldset { border: 0; margin: 0; padding: 0; display: flex; flex: none; }
+.elos label { display: flex; gap: 6px; align-items: center; min-height: 40px; padding: 0 10px; font-weight: 400; cursor: pointer; }
+.portanto { background: var(--faixa); color: var(--sobre-faixa); font-weight: 700; padding: 0 6px; border-radius: 2px; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 860px) { .escada { grid-template-columns: minmax(0, 1fr); } .grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .desenho { padding: 14px; } .grupos { grid-template-columns: minmax(0, 1fr); } .elos li { flex-direction: column; align-items: flex-start; } .elos label:first-of-type { padding-left: 0; } .acoes button { flex: 1 1 100%; } }

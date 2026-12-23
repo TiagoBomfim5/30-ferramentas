@@ -1,0 +1,39 @@
+main { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+.sem #resultado, .sem .precisa { display: none; }
+.comando { display: flex; gap: 12px 20px; align-items: end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 14px; }
+#estilos { display: flex; gap: 14px; overflow-x: auto; padding: 3px; }
+#estilos button { padding: 0 0 4px; border: 0; border-bottom: 4px solid transparent; border-radius: 0; background: none; flex-direction: column; font-size: .88rem; gap: 4px; flex: none; }
+#estilos canvas { width: 63px; height: 84px; object-fit: cover; object-position: top; display: block; }
+#estilos [aria-checked=true] { border-bottom-color: var(--faixa); }
+#tira { display: flex; gap: 12px; overflow-x: auto; padding: 4px 3px 10px; scroll-snap-type: x proximity; position: relative; }
+#tira.emendada { gap: 0; }
+#tira button { flex: none; width: 270px; padding: 0; border: 0; border-radius: 0; background: none; flex-direction: column; align-items: stretch; gap: 0; scroll-snap-align: start; }
+#tira .quadro { position: relative; display: block; line-height: 0; }
+#tira canvas { width: 100%; height: auto; display: block; }
+#tira .nome { display: flex; justify-content: space-between; border-top: 5px solid transparent; padding: 5px 4px 0; font-size: .88rem; color: var(--fraco); font-weight: 500; }
+#tira [aria-pressed=true] .nome { border-top-color: var(--faixa); color: var(--texto); font-weight: 700; }
+#tira :focus-visible, #tira button:focus-visible { outline-offset: -3px; }
+.guia { position: absolute; border: 2px dashed #fff; outline: 2px dashed #000; outline-offset: 0; pointer-events: none; }
+.fora { position: absolute; background: rgb(0 0 0 / .55); pointer-events: none; }
+#avisos { display: grid; gap: 8px; }
+#avisos .nota { display: flex; gap: 8px 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.mesa { display: grid; gap: 18px; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sem .mesa { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.mesa p { margin: 8px 0; }
+.acoesSlide { margin-top: 10px; }
+#paletas button { padding: 0; overflow: hidden; gap: 0; min-width: 84px; }
+#paletas span { flex: 1; align-self: stretch; }
+#paletas [aria-pressed=true] { outline: 3px solid var(--acao); outline-offset: 1px; }
+.cores { display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); gap: 10px; margin-top: 12px; }
+.cores label { font-size: .9rem; }
+.arquivo { position: relative; }
+.arquivo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; width: 100%; }
+.arquivo:focus-within { outline: 3px solid var(--acao); outline-offset: 2px; }
+#opFoto { margin-top: 10px; }
+@media (max-width: 1000px) { .mesa, .sem .mesa { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  #tira button { width: 258px; }
+  #estilos { gap: 10px; width: 100%; }
+  #estilos canvas { width: 57px; height: 76px; }
+  .baixar { width: 100%; } .baixar button { flex: 1; }
+}

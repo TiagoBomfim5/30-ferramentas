@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Passo a passo</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 18">18</div>
+  <div class="titulo"><h1>Passo a passo</h1><p>Escreva um procedimento com fotos, imprima e siga pelo celular.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button></div>
+</div></header>
+<main>
+  <div class="abas" role="tablist" aria-label="Partes do procedimento">
+    <button type="button" role="tab" aria-controls="p-montar" id="t-montar">Montar</button>
+    <button type="button" role="tab" aria-controls="p-folha" id="t-folha">Folha</button>
+    <button type="button" role="tab" aria-controls="p-executar" id="t-executar">Executar</button>
+  </div>
+  <p id="aviso" class="nota erro nao-imprime" role="alert" hidden></p>
+
+  <section id="p-montar" role="tabpanel" aria-labelledby="t-montar">
+    <div class="duas">
+      <div class="pilha">
+        <div class="bloco">
+          <h2>Sobre o procedimento</h2>
+          <div class="pilha">
+            <label>Título<input id="titulo" autocomplete="off" placeholder="Embalar uma cadeira"></label>
+            <label>Para quem<input id="paraQuem" autocomplete="off" placeholder="Equipe do depósito"></label>
+            <label>Quando fazer<textarea id="quando" rows="2" class="baixa"></textarea></label>
+            <label>Materiais, um por linha<textarea id="materiais" rows="5"></textarea></label>
+            <div class="campos tres">
+              <label>Versão<input id="versao" autocomplete="off"></label>
+              <label>Data<input id="data" type="date"></label>
+            </div>
+            <label>Quem elaborou<input id="responsavel" autocomplete="off"></label>
+          </div>
+        </div>
+        <div class="linha">
+          <button type="button" id="salvar">Baixar arquivo</button><button type="button" id="abrir">Abrir arquivo</button><button type="button" class="perigo" id="limpar">Limpar tudo</button>
+        </div>
+        <p class="fraco" id="tamanho"></p>
+      </div>
+      <div class="bloco">
+        <h2>Passos</h2>
+        <ol id="passos"></ol>
+        <div class="linha"><button type="button" class="principal" id="mais">Adicionar passo</button><button type="button" id="varias">Criar passos com várias fotos</button></div>
+        <p class="fraco">Arraste a foto para o passo, toque para escolher ou cole com Ctrl+V.</p>
+      </div>
+    </div>
+    <input type="file" id="foto" accept="image/*" hidden aria-label="Foto do passo"><input type="file" id="fotos" accept="image/*" multiple hidden aria-label="Várias fotos"><input type="file" id="arquivo" accept=".json,application/json" hidden aria-label="Arquivo do procedimento">
+  </section>
+
+  <section id="p-folha" role="tabpanel" aria-labelledby="t-folha" hidden>
+    <div class="linha barra nao-imprime"><button type="button" class="principal" id="imprimir">Imprimir ou salvar em PDF</button><span class="fraco" id="faltas"></span></div>
+    <article class="folha" id="folha"></article>
+  </section>
+
+  <section id="p-executar" role="tabpanel" aria-labelledby="t-executar" hidden><div id="executar"></div></section>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: nada do que você digita, nem as fotos, sai deste aparelho. Fica guardado só neste navegador: num computador que outras pessoas usam, clique em "Limpar tudo", na aba Montar, ao terminar. Antes de fotografar gente, peça licença.</p></footer>
+<script src="base/base.js"></script>
+<script src="nucleo.js"></script>
+<script src="exemplo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

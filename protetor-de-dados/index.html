@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Protetor de dados</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 20">20</div>
+  <div class="titulo"><h1>Protetor de dados</h1><p>Esconde CPF, telefone, nome e endereço antes de você colar um texto na IA. Depois põe tudo de volta na resposta.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button><button type="button" id="limpar" class="perigo">Limpar tudo</button></div>
+</div></header>
+<main class="pilha">
+  <section class="folhas" aria-label="Esconder os dados">
+    <div class="folha">
+      <div class="folha-topo"><h2 id="t-entrada">1. Cole seu texto</h2><p id="resumo" class="fraco" role="status"></p></div>
+      <div class="papel" id="papel-entrada"><div class="camadas">
+        <div class="fundo" id="fundo" aria-hidden="true"></div>
+        <textarea id="entrada" aria-labelledby="t-entrada" placeholder="Cole aqui a conversa, o contrato, o e-mail..." spellcheck="false" autocomplete="off" data-gramm="false"></textarea>
+      </div></div>
+      <div class="folha-pe">
+        <div class="linha">
+          <button type="button" id="esconder" disabled>Esconder o trecho selecionado</button>
+          <label class="como" for="tipo-manual"><span>como</span>
+            <select id="tipo-manual"><option value="DADO">Outro dado</option><option value="NOME">Nome</option><option value="EMPRESA">Empresa</option><option value="ENDERECO">Endereço</option><option value="NUMERO">Número</option></select>
+          </label>
+        </div>
+        <label class="marca"><input type="checkbox" id="valores"> Esconder também valores em dinheiro</label>
+      </div>
+    </div>
+    <div class="folha">
+      <div class="folha-topo"><h2 id="t-saida">2. Confira e copie</h2></div>
+      <div class="papel" id="papel-saida" tabindex="0" role="region" aria-labelledby="t-saida"><div class="texto" id="saida"></div></div>
+      <div class="folha-pe">
+        <p class="nota alerta" id="lembrete"><strong>Leia este quadro inteiro antes de colar na IA.</strong> Nome raro, apelido e nome de empresa podem passar. Achou algum? Selecione e clique em Esconder.</p>
+        <button type="button" class="principal" id="copiar" disabled>Copiar texto protegido</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="conferencia" id="conferencia" hidden>
+    <div class="bloco">
+      <h2>O que eu escondi</h2>
+      <div class="rolagem"><table class="achados"><thead><tr><th>Marca</th><th>Dado</th><th class="num">Vezes</th><th><span class="so-leitor">Ação</span></th></tr></thead><tbody id="achados"></tbody></table></div>
+    </div>
+    <div class="bloco">
+      <h2>Ficou à vista. Pode?</h2>
+      <p class="fraco" id="sobras-aviso"></p>
+      <div class="sobras" id="sobras"></div>
+    </div>
+  </section>
+
+  <section class="folhas" aria-label="Devolver os dados">
+    <div class="folha">
+      <div class="folha-topo"><h2 id="t-resposta">3. Cole a resposta da IA</h2></div>
+      <textarea id="resposta" class="papel" aria-labelledby="t-resposta" placeholder="A resposta vem com as marcas, como [NOME_1]. Cole aqui." spellcheck="false" autocomplete="off" data-gramm="false"></textarea>
+    </div>
+    <div class="folha">
+      <div class="folha-topo"><h2 id="t-pronto">4. Resposta com os dados de volta</h2></div>
+      <div class="papel" tabindex="0" role="region" aria-labelledby="t-pronto"><div class="texto" id="pronto"></div></div>
+      <div class="folha-pe"><p id="aviso-volta" class="nota alerta" role="status" hidden></p><button type="button" class="principal" id="copiar-pronto" disabled>Copiar resposta pronta</button></div>
+    </div>
+  </section>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: nada do que você cola sai deste aparelho nem fica gravado. A lista que liga cada marca ao dado some quando você fecha ou recarrega a aba. A busca é por regra e pode falhar: quem confere é você.</p></footer>
+<script src="base/base.js"></script>
+<script src="nucleo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

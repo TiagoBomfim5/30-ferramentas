@@ -1,0 +1,69 @@
+[role=tabpanel] { margin-top: 16px; }
+#aviso { margin: 16px 0 0; }
+.limpo { border: 0; margin: 0; padding: 0; min-width: 0; }
+.entre { justify-content: space-between; } .entre h2 { margin: 0; }
+#etapas { margin: 16px 0 12px; }
+.etapa { display: grid; grid-template-columns: 28px minmax(0, 1fr) 76px auto; gap: 8px; align-items: end; padding: 8px 0; border-top: 1px solid var(--linha); }
+.etapa .n { align-self: end; line-height: 42px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.etapa label { font-size: .85rem; color: var(--fraco); font-weight: 500; }
+.etapa input { font-size: 1rem; color: var(--texto); }
+.etapa .linha { gap: 4px; flex-wrap: nowrap; }
+.etapa button { min-width: 40px; min-height: 42px; padding: 8px; }
+.msg { color: var(--erro); font-size: .9rem; font-weight: 500; grid-column: 1 / -1; margin: 4px 0 0; }
+
+.painel { display: grid; gap: 4px; text-align: center; }
+.painel p { margin: 0; }
+.trilho { display: flex; gap: 4px; margin-bottom: 12px; }
+.trilho i { flex: 1; height: 10px; border-radius: 2px; background: var(--linha); }
+.trilho .feita { background: var(--acao); } .trilho .vez { background: var(--faixa); }
+.ciclo { color: var(--fraco); font-weight: 600; }
+.agora { font-size: 1.7rem; line-height: 1.15; font-weight: 750; font-stretch: 85%; min-height: 2.3em; display: flex; align-items: center; justify-content: center; overflow-wrap: anywhere; }
+.relogio { font-size: clamp(4.6rem, 24vw, 7rem); line-height: 1; font-weight: 800; font-stretch: 72%; font-variant-numeric: tabular-nums; }
+.relogio.parado { color: var(--fraco); }
+.toque { width: 100%; min-height: 148px; margin-top: 14px; font-size: 1.9rem; font-weight: 750; font-stretch: 85%; border-radius: 6px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.toque:active { transform: translateY(2px); }
+.depois { min-height: 1.5em; margin-top: 8px !important; }
+.controles { justify-content: center; margin-top: 8px; } .controles button { flex: 1 1 90px; }
+
+.folha th[scope=row] { min-width: 120px; position: sticky; left: 0; background: var(--bloco); z-index: 1; }
+.folha td { padding: 2px; text-align: right; }
+.folha td button, .folha thead button { min-width: 62px; border-color: transparent; background: none; font-weight: 500; font-variant-numeric: tabular-nums; padding: 8px 6px; }
+.folha td button:hover, .folha thead button:hover { border-color: var(--acao); }
+.folha thead th { text-align: right; padding: 2px; } .folha thead th:first-child { text-align: left; padding: 8px 10px; }
+.folha .media { font-weight: 700; padding: 10px; white-space: nowrap; }
+.folha input { width: 76px !important; margin: 0 !important; text-align: right; padding: 8px 6px !important; }
+.nova button { background: var(--realce) !important; }
+
+.manchete { font-size: clamp(1.45rem, 3.4vw, 2.3rem); line-height: 1.14; font-weight: 750; font-stretch: 85%; margin: 0 0 6px; text-wrap: balance; max-width: 30ch; }
+.sub { margin: 0 0 20px; color: var(--fraco); max-width: 70ch; }
+.barras { display: grid; }
+.takt-rotulo, .barra { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr) 110px; gap: 0 14px; align-items: center; }
+.trecho { position: relative; padding: 9px 0; }
+.trecho::after, .takt-rotulo .trecho::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--takt); width: 3px; margin-left: -1px; background: var(--texto); }
+.sem-takt .trecho::after { display: none; }
+.pista { height: 34px; display: flex; background: var(--campo); border-radius: 3px; overflow: hidden; }
+.pista b { display: block; background: var(--acao); }
+.pista .passou { background: repeating-linear-gradient(135deg, var(--erro) 0 7px, var(--erro-fundo) 7px 11px); }
+.barra .nome { font-weight: 600; overflow-wrap: anywhere; line-height: 1.25; }
+.barra .valor { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.selo { display: inline-block; background: var(--faixa); color: var(--sobre-faixa); font-size: .8rem; font-weight: 700; padding: 1px 7px; border-radius: 3px; margin-top: 2px; }
+.takt-rotulo .trecho { height: 34px; padding: 0; }
+.takt-rotulo span { position: absolute; bottom: 8px; left: var(--takt); white-space: nowrap; font-weight: 700; padding: 0 10px; }
+.takt-rotulo .vira span { transform: translateX(-100%); }
+
+.fichas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 24px 0 0; border-top: 3px solid var(--texto); column-gap: 32px; }
+.fichas > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--linha); align-items: baseline; align-content: start; }
+.fichas dt { font-weight: 700; } .fichas dd { margin: 0; }
+.fichas .v { font-size: 1.5rem; font-weight: 750; font-stretch: 85%; font-variant-numeric: tabular-nums; text-align: right; }
+.fichas .d { grid-column: 1 / -1; color: var(--fraco); max-width: 56ch; }
+.acoes { margin-top: 16px; }
+
+@media (max-width: 640px) {
+  .abas { flex-wrap: nowrap; } .abas button { flex: 1; padding: 8px 4px; }
+  .etapa { grid-template-columns: 22px minmax(0, 1fr) 72px; } .etapa .linha { grid-column: 2 / -1; }
+  .takt-rotulo, .barra { grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; }
+  .takt-rotulo > :not(.trecho) { display: none; } .trecho { grid-column: 1 / -1; order: 3; padding: 4px 0 14px; }
+  .barra .nome { padding-top: 2px; } .pista { height: 26px; }
+  .fichas { grid-template-columns: minmax(0, 1fr); }
+}
+@media print { .abas { display: none; } .pista b, .selo { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }

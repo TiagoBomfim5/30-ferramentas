@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Montador de prompt</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 19">19</div>
+  <div class="titulo"><h1>Montador de prompt</h1><p>Monte um pedido claro para a IA, parte por parte, e guarde os que funcionam.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button></div>
+</div></header>
+<main>
+  <div class="abas" role="tablist" aria-label="Partes da ferramenta">
+    <button type="button" role="tab" aria-controls="p-montar" id="t-montar">Montar</button>
+    <button type="button" role="tab" aria-controls="p-biblioteca" id="t-biblioteca">Biblioteca</button>
+  </div>
+  <p id="aviso" class="nota erro" role="alert" hidden></p>
+
+  <section id="p-montar" role="tabpanel" aria-labelledby="t-montar">
+    <div class="mesa" id="mesa">
+      <div class="bloco area-campos" id="caixa-campos" hidden><h2>Preencha os campos</h2><div id="campos" class="pilha"></div></div>
+      <div class="area-pedido pilha">
+        <div class="bloco pedido">
+          <div class="linha entre"><h2>Seu pedido</h2><div class="linha"><button type="button" id="baixar">Baixar texto</button><button type="button" class="principal" id="copiar">Copiar pedido</button></div></div>
+          <ol class="medidor" id="medidor" aria-label="O que o pedido já tem"></ol>
+          <p class="resumo" id="resumo" role="status"></p>
+          <div id="previa"></div>
+          <p class="fraco conta" id="conta"></p>
+          <ul id="dicas" class="dicas"></ul>
+        </div>
+      </div>
+      <div class="bloco area-blocos">
+        <div class="linha entre"><h2>Partes do pedido</h2><button type="button" id="novo">Novo pedido</button></div>
+        <p class="fraco dica-campo">Escreva <code>{{assim}}</code> para criar um campo que muda a cada uso.</p>
+        <div id="blocos" class="pilha"></div>
+        <div class="guardar">
+          <h3>Guardar na biblioteca</h3>
+          <div class="campos">
+            <label>Nome<input id="nome" maxlength="80" autocomplete="off"></label>
+            <label>Etiqueta<input id="etiqueta" maxlength="24" list="etiquetas" autocomplete="off"><datalist id="etiquetas"></datalist></label>
+          </div>
+          <p class="msg" id="erro-guardar" role="alert" hidden></p>
+          <div class="linha"><button type="button" id="atualizar" class="principal" hidden>Salvar alterações</button><button type="button" id="guardar">Salvar como novo</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="p-biblioteca" role="tabpanel" aria-labelledby="t-biblioteca" hidden>
+    <div class="bloco">
+      <label>Buscar na biblioteca<input type="search" id="busca" autocomplete="off" placeholder="cliente, roteiro, resumo"></label>
+      <div class="linha filtros" id="filtros" role="group" aria-label="Filtrar por etiqueta"></div>
+      <p class="fraco" id="quantos" role="status"></p>
+      <ul id="lista" class="lista"></ul>
+    </div>
+    <div class="linha pe"><button type="button" id="criar" class="principal">Criar prompt</button><button type="button" id="exportar">Baixar biblioteca</button><button type="button" id="importar">Abrir biblioteca</button><button type="button" id="repor" hidden>Recolocar modelos prontos</button><button type="button" class="perigo" id="limpar">Limpar tudo</button><input type="file" id="arquivo" accept=".json,application/json" hidden aria-label="Arquivo da biblioteca"></div>
+  </section>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: nada do que você digita sai deste aparelho. Fica guardado só neste navegador: num computador que outras pessoas usam, clique em "Limpar tudo", na Biblioteca, ao terminar. Esta ferramenta monta o texto; quem responde é a IA em que você colar. Confira a resposta antes de usar.</p></footer>
+<script src="base/base.js"></script>
+<script src="nucleo.js"></script>
+<script src="modelos.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

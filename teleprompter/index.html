@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Teleprompter</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 24">24</div>
+  <div class="titulo"><h1>Teleprompter</h1><p>Cole o roteiro, veja quanto tempo de fala dá e leia olhando para a câmera.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button><button type="button" id="limpar" class="perigo">Limpar tudo</button></div>
+</div></header>
+<main>
+  <div class="duas">
+    <section class="bloco" id="blocoRoteiro">
+      <h2><label for="roteiro">Roteiro</label></h2>
+      <textarea id="roteiro" rows="16" aria-describedby="ajuda avisos" placeholder="Cole aqui o que você vai falar."></textarea>
+      <div id="avisos" aria-live="polite"></div>
+      <div class="linha inserir">
+        <button type="button" id="porPausa">Pausa de 2 s</button>
+        <button type="button" id="porDestaque">Destacar seleção</button>
+      </div>
+      <p id="ajuda"><small><b>[pausa 2]</b> segura a rolagem por 2 segundos. <b>*Asteriscos*</b> destacam. Outro colchete, como <b>[mostre a tela]</b>, é lembrete: aparece apagado e não conta no tempo.</small></p>
+    </section>
+
+    <div class="pilha">
+      <section id="palco" tabindex="0" aria-label="Tela de leitura. Espaço começa ou pausa; setas para cima e para baixo mudam a velocidade; seta para a esquerda volta um trecho.">
+        <video id="camera" playsinline muted hidden aria-hidden="true"></video>
+        <div id="janela"><div id="folha"></div></div>
+        <div class="guiaLeitura" aria-hidden="true"><i></i><i></i></div>
+        <p id="contagem" hidden aria-live="assertive"></p>
+        <p id="esperando" hidden></p>
+        <div id="painel">
+          <span id="falta" aria-label="Tempo que falta"></span>
+          <button type="button" id="voltar" aria-label="Voltar um trecho">Voltar</button>
+          <button type="button" id="tocar" class="principal">Começar</button>
+          <span class="grupo"><button type="button" id="devagar" aria-label="Mais devagar">-</button><output id="ritmoPalco" aria-label="Palavras por minuto"></output><button type="button" id="rapido" aria-label="Mais rápido">+</button></span>
+          <span class="grupo"><button type="button" id="menor" aria-label="Letra menor">A-</button><button type="button" id="maior" aria-label="Letra maior">A+</button></span>
+          <button type="button" id="espelhar" aria-pressed="false">Espelhar</button>
+          <button type="button" id="cheia">Tela cheia</button>
+        </div>
+      </section>
+
+      <section class="bloco" id="blocoTempo" aria-label="Tempo de fala">
+        <div class="tempo">
+          <div><p class="numerao" id="total">0 s</p><p class="fraco" id="resumo">Cole o roteiro para ver o tempo.</p></div>
+          <label for="ritmo">Ritmo: <output id="ritmoTexto"></output><input type="range" id="ritmo" min="60" max="260" step="5"></label>
+          <label>Quero falar em <select id="meta"><option value="0">sem meta</option><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="60">1 minuto</option><option value="90">1 min 30 s</option><option value="180">3 minutos</option><option value="300">5 minutos</option></select></label>
+        </div>
+        <p id="metaTexto" class="nota" hidden></p>
+        <div id="regua" role="group" aria-label="Partes do roteiro. Clique para ir até a parte." hidden></div>
+        <div id="eixo" aria-hidden="true"></div>
+      </section>
+
+      <section class="bloco">
+        <h2>Ajustes da leitura</h2>
+        <div class="campos">
+          <label>Contagem antes de começar <select id="contar"><option value="0">sem contagem</option><option value="3">3 segundos</option><option value="5">5 segundos</option><option value="10">10 segundos</option></select></label>
+          <label>Largura do texto <select id="largura"><option value="9">estreita</option><option value="13">média</option><option value="40">tela toda</option></select></label>
+          <label>Linha de leitura <select id="altura"><option value="22">no alto</option><option value="36">acima do meio</option><option value="50">no meio</option></select></label>
+        </div>
+        <div class="linha camera">
+          <button type="button" id="ligarCamera" aria-pressed="false">Ver a câmera por trás</button>
+          <label id="campoVeu" for="veu" hidden>Câmera visível: <output id="veuTexto"></output><input type="range" id="veu" min="10" max="90" step="5"></label>
+        </div>
+        <p id="cameraTexto"><small>Serve para conferir o enquadramento. Só mostra: não grava nem envia nada.</small></p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: nem o roteiro nem a imagem da câmera saem deste aparelho. O roteiro fica guardado neste navegador.</p></footer>
+<script src="base/base.js"></script>
+<script src="nucleo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

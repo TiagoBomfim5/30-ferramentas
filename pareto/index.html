@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Pareto na hora</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 14">14</div>
+  <div class="titulo"><h1>Pareto na hora</h1><p>Cole a lista do que deu errado e veja o que atacar primeiro.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button></div>
+</div></header>
+<main class="mesa">
+  <section class="bloco pilha entrada" aria-label="Sua lista">
+    <label>Sua lista
+      <textarea id="lista" rows="13" spellcheck="false" aria-describedby="ajuda leitura erros" placeholder="Entrega atrasada&#10;Produto riscado&#10;Entrega atrasada&#10;&#10;ou já contado:&#10;Entrega atrasada;12&#10;Produto riscado;7"></textarea>
+    </label>
+    <p id="ajuda" class="fraco dica">Uma ocorrência por linha, repetindo à vontade. Ou motivo;quantidade. Colar duas colunas do Excel também serve.</p>
+    <p id="leitura" class="leitura" role="status"></p>
+    <div id="erros" class="nota erro" role="alert" hidden></div>
+    <label>Título do gráfico <small>(opcional)</small><input id="titulo" maxlength="120" autocomplete="off"></label>
+    <label>Barras antes de "Outros"
+      <select id="maximo"><option>5</option><option>6</option><option selected>8</option><option>10</option><option>12</option></select>
+    </label>
+    <button type="button" class="perigo" id="limpar">Limpar tudo</button>
+  </section>
+  <section class="pilha resultado" aria-label="Resultado">
+    <div id="vazio" class="vazio"></div>
+    <div id="saida" class="bloco" hidden>
+      <div id="frase" class="frase" aria-live="polite"></div>
+      <div id="grafico" class="grafico"></div>
+      <p id="zerados" class="fraco" hidden></p>
+      <div class="linha acoes">
+        <button type="button" class="principal" id="png">Baixar imagem (PNG)</button>
+        <button type="button" id="csv">Baixar planilha (CSV)</button>
+      </div>
+      <details><summary>Ver os números em tabela</summary><div class="rolagem" id="tabela" tabindex="0" role="region" aria-label="Tabela do Pareto"></div></details>
+    </div>
+  </section>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: nada do que você digita sai deste aparelho. Fica guardado só neste navegador: num computador que outras pessoas usam, clique em "Limpar tudo" ao terminar. O Pareto mostra o que mais se repete, não o que é mais grave: um acidente raro pode vir antes da reclamação comum.</p></footer>
+<script src="base/base.js"></script>
+<script src="desenho.js"></script>
+<script src="nucleo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

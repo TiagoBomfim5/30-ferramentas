@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; worker-src blob:; style-src 'self' file: 'unsafe-inline'; img-src data: blob:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>Estúdio de processos</title>
+<link rel="stylesheet" href="vendor/bpmn-js-18.33.1.css">
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-aba="desenhar">
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 13">13</div>
+  <div class="titulo"><h1>Estúdio de processos</h1><p>Mapeie, simule e teste um processo antes de mudar na vida real.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button><button type="button" id="abrir">Abrir arquivo</button><button type="button" id="guardar-arquivo">Baixar projeto</button><input type="file" id="arquivo" accept=".json,.bpmn,.xml,.txt" hidden aria-label="Arquivo de projeto ou BPMN"></div>
+</div></header>
+<nav class="trilha" aria-label="Etapas"><div class="trilha-dentro">
+  <div role="tablist" class="abas" id="abas" aria-label="Etapas do estudo">
+    <button type="button" role="tab" data-aba="projeto">Projeto</button>
+    <button type="button" role="tab" data-aba="desenhar">Desenhar</button>
+    <button type="button" role="tab" data-aba="dados">Dados</button>
+    <button type="button" role="tab" data-aba="simular">Simular</button>
+    <button type="button" role="tab" data-aba="carga">Teste de carga</button>
+    <button type="button" role="tab" data-aba="comparar">Comparar</button>
+    <button type="button" role="tab" data-aba="relatorio">Relatório</button>
+  </div>
+  <div class="onde"><span id="onde"></span><label id="cenario-caixa">Cenário <select id="cenario"></select></label><button type="button" id="cenario-novo">Novo cenário</button><span id="salvo" role="status"></span></div>
+</div></nav>
+<main id="area">
+  <section id="p-projeto" class="pilha" aria-label="Projeto"></section>
+  <section id="lado-texto" class="bloco lado" aria-label="Processo em texto">
+    <div class="linha cabeca"><h2>Escreva o processo</h2><button type="button" id="ajuda-texto" aria-expanded="false" aria-controls="regras">Como escrever</button></div>
+    <div id="regras" hidden><table class="regras">
+      <tr><th scope="row">Passo</th><td><code>Vendedor: Faz o pedido (10 min)</code></td></tr>
+      <tr><th scope="row">Decisão</th><td><code>Crediário: Aprovado?<br>&nbsp;&nbsp;se Sim:<br>&nbsp;&nbsp;&nbsp;&nbsp;Vendedor: Fecha<br>&nbsp;&nbsp;se Não:<br>&nbsp;&nbsp;&nbsp;&nbsp;fim: Recusada</code></td></tr>
+      <tr><th scope="row">Repetir</th><td><code>volta para: Faz o pedido</code></td></tr>
+      <tr><th scope="row">Juntos</th><td><code>ao mesmo tempo:<br>&nbsp;&nbsp;Estoque: Separa<br>&nbsp;&nbsp;Vendedor: Agenda</code></td></tr>
+      <tr><th scope="row">Parado</th><td><code>espera: 2 dias</code></td></tr>
+      <tr><th scope="row">Início e fim</th><td><code>início: Cliente chega</code><br><code>fim: Cliente atendido</code></td></tr>
+    </table></div>
+    <div class="editor"><pre id="numeros" aria-hidden="true">1</pre><textarea id="texto" spellcheck="true" wrap="off" aria-label="Texto do processo" aria-describedby="erros" placeholder="processo: Venda&#10;Vendedor: Atende o cliente (15 min)&#10;Caixa: Recebe (5 min)"></textarea></div>
+    <div id="erros" role="status"></div>
+    <details class="pedido"><summary>Deixar a IA escrever</summary>
+      <label>Conte como funciona hoje <textarea id="relato" rows="4" placeholder="O cliente escolhe o sofá, o vendedor pede os documentos..."></textarea></label>
+      <button type="button" id="copiar">Copiar pedido para a IA</button>
+      <small>Cole na IA que você usa e traga a resposta para o quadro acima. Troque nomes de pessoas pela função.</small>
+    </details>
+    <details class="pedido"><summary>Descobrir pelos registros do sistema</summary>
+      <p class="fraco">Use uma planilha CSV com código do caso, atividade e data. O mapa e os tempos saem do que aconteceu de verdade.</p>
+      <button type="button" id="abrir-registros">Escolher CSV</button><input type="file" id="arquivo-registros" accept=".csv,.txt" hidden aria-label="CSV com registros">
+    </details>
+  </section>
+  <section class="mapa" id="mapa" aria-label="Mapa do processo">
+    <div class="barra">
+      <button type="button" id="animar" aria-pressed="false">Animar</button>
+      <label class="ritmo" id="ritmo-caixa" hidden>Velocidade <input type="range" id="ritmo" min="0.5" max="4" step="0.5" value="1.5"></label>
+      <button type="button" id="desenhar" aria-pressed="false">Ferramentas</button>
+      <button type="button" id="desfazer" disabled>Desfazer</button>
+      <button type="button" id="refazer" disabled>Refazer</button>
+      <span class="espaco"></span>
+      <button type="button" id="afastar" class="zoom" aria-label="Afastar o mapa" title="Afastar">-</button>
+      <button type="button" id="aproximar" class="zoom" aria-label="Aproximar o mapa" title="Aproximar">+</button>
+      <button type="button" id="ajustar">Ver inteiro</button>
+      <button type="button" id="cheia">Tela cheia</button>
+      <select id="baixar" aria-label="Baixar o mapa"><option value="">Baixar mapa</option><option value="png">Imagem PNG</option><option value="svg">Imagem SVG</option><option value="bpmn">Arquivo BPMN</option></select>
+    </div>
+    <div id="quadro" class="quadro"></div>
+    <div id="vazio" class="convite"><p>O mapa aparece aqui quando você escrever o primeiro passo.</p></div>
+    <p id="legenda-mapa" class="dica-mapa"></p>
+  </section>
+  <aside id="painel" class="bloco lado" aria-label="Dados do elemento escolhido"></aside>
+  <section id="p-revisao" class="bloco" aria-label="Revisão do desenho"></section>
+  <section id="p-dados" class="pilha" aria-label="Dados do processo"></section>
+  <section id="p-simular" class="pilha" aria-label="Simulação"></section>
+  <section id="p-carga" class="pilha" aria-label="Teste de carga"></section>
+  <section id="p-comparar" class="pilha" aria-label="Comparar cenários"></section>
+  <section id="p-relatorio" class="pilha" aria-label="Relatório"></section>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: nada sai deste aparelho. Os projetos ficam neste navegador; baixe o projeto para ter cópia. A simulação é uma estimativa e vale tanto quanto os dados que entram nela. Editor de desenho: bpmn.io.</p></footer>
+<script src="vendor/bpmn-js-18.33.1.js"></script>
+<script src="base/base.js"></script>
+<script src="texto.js"></script>
+<script src="motor.js"></script>
+<script src="extrair.js"></script>
+<script src="tempo.js"></script>
+<script src="revisor.js"></script>
+<script src="dados-reais.js"></script>
+<script src="relatorio.js"></script>
+<script src="banco.js"></script>
+<script src="graficos.js"></script>
+<script src="tela.js"></script>
+<script src="tela-dados.js"></script>
+<script src="tela-simular.js"></script>
+<script src="tela-projeto.js"></script>
+</body>
+</html>

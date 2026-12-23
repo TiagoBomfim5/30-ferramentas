@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Mensagens de WhatsApp</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 27">27</div>
+  <div class="titulo"><h1>Mensagens de WhatsApp</h1><p>Um modelo e a lista do Excel viram uma mensagem para cada cliente. Quem envia é você, uma por uma.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button><button type="button" id="limpar" class="perigo">Limpar tudo</button></div>
+</div></header>
+<main class="duas">
+  <div class="pilha">
+    <section class="bloco pilha">
+      <h2>Mensagem</h2>
+      <div class="linha" id="modelos" role="group" aria-label="Modelos prontos"></div>
+      <label>Nome da sua loja<input id="loja" maxlength="60" autocomplete="off"></label>
+      <label>Texto<textarea id="modelo" rows="8" placeholder="Oi, {nome}! Seu pedido de {produto} chegou."></textarea></label>
+      <div><span class="fraco">Toque para colocar no texto:</span><div class="linha campos-lista" id="campos" role="group" aria-label="Campos da lista"></div></div>
+    </section>
+    <section class="bloco pilha">
+      <h2>Lista de clientes</h2>
+      <label>Cole do Excel, com os nomes das colunas na primeira linha<textarea id="lista" rows="6" spellcheck="false" wrap="off" placeholder="nome&#9;telefone&#9;produto"></textarea></label>
+      <label class="marca"><input type="checkbox" id="guardarLista"> Guardar a lista neste navegador</label>
+      <small>Sem marcar, os telefones e as marcas de enviada somem quando você fecha a página.</small>
+    </section>
+  </div>
+
+  <section class="pilha" id="resultado" aria-label="Mensagens prontas">
+    <div id="vazio" class="vazio"><strong>As mensagens aparecem aqui.</strong> Escolha um modelo e cole a lista.</div>
+    <div id="pronto" class="pilha" hidden>
+      <div class="conversa">
+        <div class="contato"><div><strong id="nome"></strong><span id="fone"></span></div><div class="placar"><b id="feitas"></b><span id="faltam"></span></div></div>
+        <div class="trilho" aria-hidden="true"><i id="barra"></i></div>
+        <div class="papel"><div class="balao" id="balao" aria-live="polite"></div></div>
+        <div class="acoes">
+          <div id="problema"></div>
+          <label class="marca"><input type="checkbox" id="autorizou"> Estas pessoas autorizaram receber mensagem da loja</label>
+          <div class="linha">
+            <a class="botao abrir" id="abrir" target="_blank" rel="noopener noreferrer">Abrir no WhatsApp</a>
+            <button type="button" id="enviei">Enviei, próxima</button>
+            <button type="button" id="pular">Pular</button>
+            <button type="button" id="copiar">Copiar texto</button>
+          </div>
+        </div>
+      </div>
+      <p class="regra"><strong>Por que não dispara sozinho:</strong> envio em massa pode banir o seu número. Escreva só para quem autorizou, uma pessoa por vez, e pare quando ela pedir.</p>
+      <div class="bloco pilha">
+        <div class="cabeca"><h2 id="tituloLista">Clientes</h2><div class="linha"><button type="button" id="zerar">Desmarcar todas</button><button type="button" id="planilha">Baixar situação</button></div></div>
+        <div class="rolagem lista"><table><thead><tr><th scope="col">Enviada</th><th scope="col">Cliente</th><th scope="col">Telefone</th><th scope="col">Situação</th></tr></thead><tbody id="linhas"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Esta página não envia nada e nada do que você digita sai deste aparelho. Ao abrir o WhatsApp, o número e o texto daquela pessoa vão para o endereço wa.me, do próprio WhatsApp.</p></footer>
+<script src="base/base.js"></script>
+<script src="nucleo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

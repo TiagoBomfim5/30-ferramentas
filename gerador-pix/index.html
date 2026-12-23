@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Gerador de PIX</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 6">6</div>
+  <div class="titulo"><h1>Gerador de PIX</h1><p>QR Code e copia e cola com valor, um ou vários de uma vez.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button></div>
+</div></header>
+<main class="grade">
+  <form id="formulario" novalidate>
+    <fieldset>
+      <legend>Quem recebe</legend>
+      <div class="dupla">
+        <label>Tipo da chave
+          <select id="tipo">
+            <option value="">Escolha</option>
+            <option value="cnpj">CNPJ</option>
+            <option value="cpf">CPF</option>
+            <option value="celular">Celular</option>
+            <option value="email">E-mail</option>
+            <option value="aleatoria">Chave aleatória</option>
+          </select>
+        </label>
+        <label>Chave PIX <input id="chave" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="dupla">
+        <label>Nome (até 25 letras) <input id="nome" autocomplete="off"></label>
+        <label>Cidade (até 15 letras) <input id="cidade" autocomplete="off"></label>
+      </div>
+      <label class="marca"><input type="checkbox" id="lembrar"> Lembrar estes dados neste navegador</label>
+    </fieldset>
+
+    <div class="abas" role="tablist" aria-label="Quantidade de cobranças">
+      <button type="button" role="tab" id="aba-uma" aria-selected="true" aria-controls="painel-uma">Uma cobrança</button>
+      <button type="button" role="tab" id="aba-varias" aria-selected="false" aria-controls="painel-varias" tabindex="-1">Várias de uma vez</button>
+    </div>
+
+    <fieldset id="painel-uma" role="tabpanel" aria-labelledby="aba-uma">
+      <div class="dupla">
+        <label>Valor <input id="valor" inputmode="decimal" placeholder="1.299,90" autocomplete="off"></label>
+        <label>Identificador (opcional) <input id="pedido" placeholder="VENDA1234" autocomplete="off"></label>
+      </div>
+      <label class="marca"><input type="checkbox" id="aberto"> O cliente digita o valor</label>
+      <label>Descrição (opcional) <input id="descricao" autocomplete="off"><small id="sobra"></small></label>
+    </fieldset>
+
+    <fieldset id="painel-varias" role="tabpanel" aria-labelledby="aba-varias" hidden>
+      <label>Uma cobrança por linha: identificador;valor;descrição
+        <textarea id="lote" rows="8" spellcheck="false" placeholder="VENDA10P1;150,00;Parcela 1 de 3&#10;VENDA10P2;150,00;Parcela 2 de 3"></textarea>
+      </label>
+      <small>Também aceita três colunas copiadas do Excel.</small>
+    </fieldset>
+
+    <div id="erro" class="erro" role="alert" hidden></div>
+    <button class="principal" type="submit">Gerar</button>
+  </form>
+
+  <section aria-label="Resultado">
+    <div id="vazio" class="vazio">O QR Code aparece aqui.</div>
+    <div id="acoes" class="acoes" hidden>
+      <span id="total"></span>
+      <button type="button" id="imprimir">Imprimir</button>
+    </div>
+    <div id="cartoes" class="cartoes"></div>
+    <p id="lembrete" class="lembrete" hidden>Antes de imprimir em quantidade, leia um destes códigos no aplicativo do banco e confira o nome e o valor, sem confirmar o pagamento. O nome certo é o que o banco mostra, não o digitado aqui. O QR Code não confirma pagamento: a baixa continua sendo pelo extrato.</p>
+  </section>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: nada do que você digita sai deste aparelho.</p></footer>
+<script src="vendor/qrcode-generator-2.0.4.js"></script>
+<script src="pix.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

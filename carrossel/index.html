@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Carrossel pronto</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="sem">
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 23">23</div>
+  <div class="titulo"><h1>Carrossel pronto</h1><p>Cole um texto e saia com as imagens do carrossel do Instagram.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button><button type="button" id="limpar" class="perigo">Limpar tudo</button></div>
+</div></header>
+<main>
+  <section id="resultado" aria-label="Seu carrossel">
+    <div class="comando">
+      <div id="estilos" role="radiogroup" aria-label="Estilo"></div>
+      <div class="linha baixar">
+        <button type="button" id="baixarZip" class="principal">Baixar tudo em ZIP</button>
+        <button type="button" id="baixarUm">Baixar slide 1</button>
+      </div>
+    </div>
+    <div id="tira" role="group" aria-label="Slides, na ordem"></div>
+    <div id="avisos" aria-live="polite"></div>
+  </section>
+
+  <div class="mesa">
+    <section class="bloco" id="blocoTexto">
+      <h2><label for="texto">Seu texto</label></h2>
+      <textarea id="texto" rows="13" aria-describedby="ajudaTexto" placeholder="Primeiro bloco: vira a capa&#10;&#10;Título do segundo slide&#10;Texto do segundo slide.&#10;&#10;Outro slide&#10;A primeira linha é sempre o título."></textarea>
+      <p id="ajudaTexto"><small>Linha em branco separa um slide do outro. Se quiser linha em branco dentro do slide, separe com uma linha de três traços: <b>---</b>. Entre *asteriscos* a palavra ganha destaque.</small></p>
+      <label class="marca"><input type="checkbox" id="comChamada"> Terminar com um slide de chamada</label>
+    </section>
+
+    <section class="bloco precisa" id="blocoSlide" aria-label="Slide escolhido">
+      <h2><label for="edTexto" id="edNome">Slide 1</label></h2>
+      <textarea id="edTexto" rows="7"></textarea>
+      <div class="linha acoesSlide">
+        <button type="button" id="antes">Mover para trás</button>
+        <button type="button" id="depois">Mover para a frente</button>
+        <button type="button" id="novo">Novo depois deste</button>
+        <button type="button" id="duplicar">Duplicar</button>
+        <button type="button" id="excluir" class="perigo">Excluir</button>
+      </div>
+    </section>
+
+    <section class="bloco">
+      <h2>Aparência</h2>
+      <div class="campos">
+        <label>Seu perfil <input id="perfil" maxlength="31" placeholder="@seuperfil" autocomplete="off" spellcheck="false"></label>
+        <label>Tamanho <select id="formato"><option value="3x4">3:4 (1080 x 1440)</option><option value="4x5">4:5 (1080 x 1350)</option></select></label>
+      </div>
+      <label class="marca"><input type="checkbox" id="numerar"> Numerar os slides do meio (1, 2, 3)</label>
+      <h3>Cores</h3>
+      <div class="linha" id="paletas" role="group" aria-label="Combinações prontas"></div>
+      <div class="cores" id="cores"></div>
+      <h3>Foto de fundo</h3>
+      <div class="linha">
+        <label class="botao arquivo">Escolher foto<input type="file" id="foto" accept="image/*"></label>
+        <button type="button" id="tirarFoto" hidden>Remover foto</button>
+      </div>
+      <div id="opFoto" hidden>
+        <label for="forca">Cor por cima da foto: <output id="forcaTexto">78%</output><input type="range" id="forca" min="30" max="95" value="78"></label>
+        <label class="marca"><input type="checkbox" id="soCapa"> Usar só na capa</label>
+      </div>
+      <h3>Conferir</h3>
+      <label class="marca"><input type="checkbox" id="margem"> Mostrar o que aparece na grade do perfil</label>
+      <p id="ajudaMargem" hidden><small></small></p>
+    </section>
+  </div>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: nem o texto nem a foto saem deste aparelho. O texto fica guardado neste navegador; a foto de fundo, não.</p></footer>
+<script src="base/base.js"></script>
+<script src="nucleo.js"></script>
+<script src="zip.js"></script>
+<script src="desenho.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

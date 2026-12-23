@@ -1,0 +1,22 @@
+.capa { background: var(--faixa); color: var(--sobre-faixa); }
+.capa-dentro { max-width: 1240px; margin: 0 auto; padding: 40px 20px 32px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 32px; align-items: end; }
+.capa b { font-size: clamp(6rem, 21vw, 15rem); line-height: .78; font-weight: 850; font-stretch: 68%; letter-spacing: -.03em; }
+.capa h1 { font-size: clamp(1.7rem, 4.6vw, 3.4rem); line-height: 1.02; font-stretch: 84%; font-weight: 800; }
+.capa p { margin: 12px 0 0; max-width: 52ch; font-size: 1.08rem; }
+.procura { position: sticky; top: 0; z-index: 2; background: var(--fundo); border-bottom: 1px solid var(--linha); }
+.procura > div { max-width: 1240px; margin: 0 auto; padding: 12px 20px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.procura input { margin: 0; flex: 1 1 220px; width: auto; max-width: 340px; }
+.procura [aria-pressed=true] { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
+.quadro { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr)); column-gap: 32px; }
+.quadro li { border-bottom: 1px solid var(--linha); }
+.item { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 0 14px; padding: 16px 0; color: inherit; text-decoration: none; min-height: 112px; }
+.item .n { font-size: 3.3rem; line-height: .9; font-weight: 800; font-stretch: 68%; font-variant-numeric: tabular-nums; color: var(--fraco); }
+.item strong { font-size: 1.18rem; line-height: 1.2; font-stretch: 90%; display: block; }
+.item span span { color: var(--fraco); display: block; margin-top: 3px; }
+.item em { font-style: normal; font-weight: 600; color: var(--acao); }
+a.item .n { color: var(--texto); } a.item:hover .n { background: var(--faixa); color: var(--sobre-faixa); } a.item:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.grupo + .grupo { margin-top: 36px; }
+.grupo h2 { font-size: 1.35rem; margin: 0; padding-bottom: 8px; border-bottom: 3px solid var(--texto); }
+.grupo h2 small { font-size: .95rem; margin-left: 8px; }
+.nada { padding: 40px 0; color: var(--fraco); }
+@media (max-width: 640px) { .capa-dentro { padding: 24px 14px; gap: 8px 16px; } .procura { position: static; } .procura > div { padding: 12px 14px; } .procura input { flex-basis: 100%; max-width: none; } }

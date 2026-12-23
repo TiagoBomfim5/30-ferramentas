@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Causa raiz</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 15">15</div>
+  <div class="titulo"><h1>Causa raiz</h1><p>Ache o que causa o problema de verdade, em vez de apagar o mesmo incêndio.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button></div>
+</div></header>
+<main class="pilha">
+  <div class="cabeca">
+    <label class="problema">O problema <input id="problema" maxlength="160" autocomplete="off" placeholder="O que acontece, onde e com quem. Exemplo: pedido sai com item errado"></label>
+    <div class="abas" role="tablist" aria-label="Modo de análise">
+      <button type="button" role="tab" id="aba-peixe" aria-controls="peixe" aria-selected="true">Espinha de peixe</button>
+      <button type="button" role="tab" id="aba-porques" aria-controls="porques" aria-selected="false" tabindex="-1">5 porquês</button>
+    </div>
+  </div>
+
+  <section id="peixe" role="tabpanel" aria-labelledby="aba-peixe" class="pilha">
+    <div class="bloco desenho" id="desenho-peixe"></div>
+    <div class="bloco">
+      <p class="fraco dica">Uma causa por linha. O nome de cada grupo também pode ser trocado.</p>
+      <div id="grupos" class="grupos"></div>
+    </div>
+  </section>
+
+  <section id="porques" role="tabpanel" aria-labelledby="aba-porques" class="escada" hidden>
+    <div class="bloco pilha">
+      <div id="campos-porques" class="pilha"></div>
+      <button type="button" id="mais">Perguntar mais um porquê</button>
+    </div>
+    <div class="pilha">
+      <div class="bloco desenho" id="desenho-porques"></div>
+      <div class="bloco" id="verificacao">
+        <h2>Leia de trás para frente com "portanto"</h2>
+        <ol id="elos" class="elos"></ol>
+        <p id="parecer" class="nota" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="linha acoes">
+    <button type="button" class="principal" id="ia">Copiar pedido para a IA</button>
+    <button type="button" id="png">Baixar imagem (PNG)</button>
+    <button type="button" id="svg">Baixar desenho (SVG)</button>
+    <button type="button" id="salvar">Salvar análise</button>
+    <button type="button" id="abrir">Abrir análise</button>
+    <input type="file" id="arquivo" accept=".json,application/json" aria-label="Arquivo de análise" hidden>
+    <button type="button" class="perigo" id="limpar">Limpar tudo</button>
+  </div>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: nada do que você digita sai deste aparelho. Fica guardado só neste navegador: num computador que outras pessoas usam, clique em "Limpar tudo" ao terminar. O desenho organiza hipóteses, não prova nada: confirme cada causa com fato antes de gastar dinheiro com ela. Ao copiar para uma IA, tire nome de cliente e dado sigiloso.</p></footer>
+<script src="base/base.js"></script>
+<script src="desenho.js"></script>
+<script src="nucleo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

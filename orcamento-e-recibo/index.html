@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Orçamento e recibo</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 28">28</div>
+  <div class="titulo"><h1>Orçamento e recibo</h1><p>Preencha e saia com a folha A4 pronta para imprimir, salvar em PDF ou mandar no WhatsApp.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button><button type="button" id="limpar" class="perigo">Limpar tudo</button></div>
+</div></header>
+<main class="duas">
+  <div class="pilha nao-imprime">
+    <div id="avisoExemplo" class="nota alerta linha" hidden><span>Este é um exemplo. O que você mudar aqui não fica guardado.</span><button type="button" id="voltar">Voltar ao meu</button></div>
+    <div class="linha novos"><button type="button" id="novoOrcamento">Novo orçamento</button><button type="button" id="novoRecibo">Novo recibo</button></div>
+    <form id="ficha" class="bloco" autocomplete="off" novalidate></form>
+    <details class="bloco" id="caixaEmpresa"><summary>Dados da sua empresa</summary><form id="empresa" class="pilha" autocomplete="off" novalidate></form></details>
+    <section class="bloco pilha" id="caixaDocs">
+      <h2>Documentos guardados</h2>
+      <div id="docs"></div>
+      <div class="linha"><button type="button" id="exportar">Baixar cópia</button><button type="button" id="importar">Abrir cópia</button><input type="file" id="arquivoCopia" accept=".json,application/json" hidden aria-label="Arquivo da cópia"></div>
+      <small>Ficam só neste navegador. A cópia serve para trocar de computador ou se prevenir.</small>
+    </section>
+  </div>
+  <section class="pilha" id="resultado" aria-label="Documento pronto">
+    <div class="acoes nao-imprime">
+      <div class="linha"><button type="button" class="principal" id="imprimir">Imprimir ou salvar em PDF</button><button type="button" id="copiar">Copiar para WhatsApp</button><button type="button" id="virarRecibo">Fazer recibo</button></div>
+      <p id="falta" class="nota alerta" role="status"></p>
+    </div>
+    <div id="moldura"><article id="folha" class="folha" aria-label="Folha A4"></article></div>
+  </section>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: nada do que você digita sai deste aparelho. Orçamento e recibo não são nota fiscal e não substituem a emissão dela.</p></footer>
+<script src="base/base.js"></script>
+<script src="nucleo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

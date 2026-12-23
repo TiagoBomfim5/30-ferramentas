@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Arte de oferta</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 26">26</div>
+  <div class="titulo"><h1>Arte de oferta</h1><p>Foto, preço e parcelas viram três artes prontas: feed, story e status.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button><button type="button" id="limpar" class="perigo">Limpar tudo</button></div>
+</div></header>
+<main class="mesa">
+  <form id="ficha" class="bloco pilha" autocomplete="off" novalidate>
+    <fieldset><legend>Produto</legend>
+      <label>Nome do produto<input id="nome" maxlength="60"></label>
+      <label>Detalhe <small>(opcional)</small><input id="detalhe" maxlength="60" placeholder="Cor, medida ou material"></label>
+      <label id="soltar" class="soltar">Foto do produto<input type="file" id="arquivoFoto" accept="image/*"><small>Fundo transparente ou branco fica melhor. Pode arrastar para cá.</small></label>
+      <div id="ajustes" class="pilha" hidden>
+        <label>Tamanho do produto<input type="range" id="zoom" min="0.6" max="2" step="0.02"></label>
+        <div class="par"><label>Para os lados<input type="range" id="lado" min="-1" max="1" step="0.02"></label><label>Para cima e baixo<input type="range" id="altura" min="-1" max="1" step="0.02"></label></div>
+        <button type="button" id="tirarFoto">Tirar a foto</button>
+      </div>
+    </fieldset>
+    <fieldset><legend>Preço à vista</legend>
+      <div class="par"><label>De <small>(opcional)</small><input id="de" inputmode="decimal" placeholder="1.890,00"></label><label>Por<input id="preco" inputmode="decimal" placeholder="1.490,00"></label></div>
+      <label>Como paga<select id="forma"><option>à vista</option><option>à vista no Pix</option><option>à vista em dinheiro</option></select></label>
+    </fieldset>
+    <fieldset><legend>A prazo <small>(opcional)</small></legend>
+      <div class="par"><label>Parcelas<input id="parcelas" inputmode="numeric" placeholder="10"></label><label>Valor de cada<input id="valorParcela" inputmode="decimal" placeholder="164,90"></label></div>
+      <label>Entrada <small>(se houver)</small><input id="entrada" inputmode="decimal"></label>
+      <p id="resumoPrazo" class="resumo" role="status"></p>
+    </fieldset>
+    <fieldset><legend>Loja</legend>
+      <label>Nome da loja<input id="loja" maxlength="40"></label>
+      <label>Logo <small>(opcional, entra no lugar do nome)</small><input type="file" id="arquivoLogo" accept="image/*"></label>
+      <button type="button" id="tirarLogo" hidden>Tirar o logo</button>
+      <div class="par"><label>Cor principal<input type="color" id="corA"></label><label>Cor do destaque<input type="color" id="corB"></label></div>
+      <div class="paletas" id="paletas" role="group" aria-label="Pares de cores prontos"></div>
+    </fieldset>
+    <fieldset><legend>Chamada e validade</legend>
+      <label>Chamada<input id="chamada" maxlength="28" placeholder="Oferta"></label>
+      <label>Oferta válida até<input type="date" id="validade"></label>
+      <label>Observação <small>(opcional)</small><input id="obs" maxlength="110" placeholder="Frete e montagem não incluídos"></label>
+    </fieldset>
+  </form>
+
+  <section class="resultado" id="resultado" aria-labelledby="tituloResultado">
+    <h2 id="tituloResultado" class="escondido">Artes prontas</h2>
+    <div id="vazio" class="vazio"></div>
+    <div id="pronto" class="pilha" hidden>
+      <div class="barra">
+        <div class="modelos" id="modelos" role="radiogroup" aria-label="Composição"></div>
+        <button type="button" class="principal" id="baixarTudo">Baixar os três</button>
+      </div>
+      <div class="artes" id="artes"></div>
+      <div id="avisos"></div>
+      <p class="regra"><strong>Antes de publicar:</strong> o preço anunciado tem de valer na loja. A prazo, o total e os juros precisam aparecer, por isso a arte sempre mostra os dois. O preço "de" tem de ser um que você cobrou de verdade.</p>
+    </div>
+  </section>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: nada do que você digita sai deste aparelho. O juro é calculado com a primeira parcela em 30 dias; se o seu contrato for diferente, confira a taxa com a financeira.</p></footer>
+<script src="base/base.js"></script>
+<script src="nucleo.js"></script>
+<script src="desenho.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>O que mudou?</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 21">21</div>
+  <div class="titulo"><h1>O que mudou?</h1><p>Compara duas versões de um contrato ou texto e mostra primeiro o que pesa: valor, data, prazo e "não".</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button><button type="button" id="limpar" class="perigo">Limpar tudo</button></div>
+</div></header>
+<main class="pilha">
+  <details class="bloco entradas" id="entradas" open>
+    <summary id="resumo-entradas">Os dois textos</summary>
+    <div class="lados">
+      <div class="lado"><div class="lado-topo"><label for="antes">Antes</label><button type="button" data-abrir="antes">Abrir arquivo</button></div>
+        <textarea id="antes" placeholder="Cole a versão antiga" spellcheck="false" autocomplete="off" aria-describedby="erro-antes"></textarea><p class="erro-campo" id="erro-antes" role="alert" hidden></p></div>
+      <div class="lado"><div class="lado-topo"><label for="depois">Depois</label><button type="button" data-abrir="depois">Abrir arquivo</button></div>
+        <textarea id="depois" placeholder="Cole a versão nova" spellcheck="false" autocomplete="off" aria-describedby="erro-depois"></textarea><p class="erro-campo" id="erro-depois" role="alert" hidden></p></div>
+    </div>
+    <div class="linha acoes">
+      <button type="button" class="principal" id="comparar">Comparar</button>
+      <button type="button" id="trocar">Trocar os lados</button>
+      <label class="marca"><input type="checkbox" id="caixa"> Ignorar maiúscula e minúscula</label>
+      <label class="marca"><input type="checkbox" id="juntar"> Ignorar quebra de linha (texto de PDF)</label>
+    </div>
+    <input type="file" id="arquivo" accept=".txt,.md,.markdown,text/plain,text/markdown" aria-label="Arquivo de texto" hidden>
+  </details>
+
+  <section id="resultado" class="pilha" hidden>
+    <div class="bloco peso">
+      <div class="peso-topo"><h2 id="t-peso" tabindex="-1">O que mais pesa</h2><p id="placar" class="fraco" role="status"></p><button type="button" id="copiar">Copiar resumo</button></div>
+      <ol id="importantes" class="livro"></ol>
+      <p id="sem-peso" class="fraco" hidden></p>
+    </div>
+    <div class="texto-todo">
+      <div class="barra">
+        <div class="abas" role="tablist" aria-label="Jeito de ver">
+          <button type="button" role="tab" id="aba-lado" aria-selected="true" aria-controls="folha">Lado a lado</button>
+          <button type="button" role="tab" id="aba-uma" aria-selected="false" aria-controls="folha" tabindex="-1">Uma coluna</button>
+        </div>
+        <label class="marca"><input type="checkbox" id="so-mudancas" checked> Só mudanças</label>
+        <div class="linha anda"><button type="button" id="anterior">Anterior</button><span id="posicao" role="status"></span><button type="button" id="proxima">Próxima</button></div>
+      </div>
+      <div id="folha" class="folha" role="tabpanel" aria-label="Textos comparados"></div>
+    </div>
+  </section>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: nada do que você cola sai deste aparelho nem fica gravado. Espaço a mais e linha em branco não contam como mudança. A ferramenta mostra o que mudou, não diz se é bom para você: contrato importante, peça para um advogado ler.</p></footer>
+<script src="base/base.js"></script>
+<script src="nucleo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

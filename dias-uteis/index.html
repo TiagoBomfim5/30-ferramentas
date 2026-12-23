@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Dias úteis e prazos</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 30">30</div>
+  <div class="titulo"><h1>Dias úteis e prazos</h1><p>Descubra em que dia cai o prazo, já pulando fim de semana e feriado, e leve para a sua agenda.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button><button type="button" id="limpar" class="perigo">Limpar tudo</button></div>
+</div></header>
+<main class="pilha">
+  <div class="abas" role="tablist" aria-label="O que você quer saber">
+    <button type="button" role="tab" id="aba-somar" aria-controls="p-somar" aria-selected="true">Em que dia cai</button>
+    <button type="button" role="tab" id="aba-contar" aria-controls="p-contar" aria-selected="false">Quantos dias faltam</button>
+    <button type="button" role="tab" id="aba-vencer" aria-controls="p-vencer" aria-selected="false">Vencimentos todo mês</button>
+  </div>
+
+  <div class="mesa">
+    <div class="bloco pedido pilha">
+      <label for="nome">Nome do prazo <small>(opcional, vai para a agenda)</small><input id="nome" type="text" maxlength="80" autocomplete="off"></label>
+
+      <section id="p-somar" role="tabpanel" aria-labelledby="aba-somar" class="pilha">
+        <div class="campos">
+          <label for="sInicio">A partir de<input id="sInicio" type="date" min="2003-01-01" max="2099-12-31"></label>
+          <label for="sQuantos">Quantos dias<input id="sQuantos" type="text" inputmode="numeric" autocomplete="off"></label>
+        </div>
+        <div class="campos">
+          <label for="sTipo">Contar em<select id="sTipo"><option value="uteis">dias úteis</option><option value="corridos">dias corridos</option></select></label>
+          <label for="sSentido">Direção<select id="sSentido"><option value="depois">para a frente</option><option value="antes">para trás</option></select></label>
+        </div>
+        <label class="marca" for="sConta"><input id="sConta" type="checkbox">O primeiro dia já conta</label>
+      </section>
+
+      <section id="p-contar" role="tabpanel" aria-labelledby="aba-contar" class="pilha" hidden>
+        <div class="campos">
+          <label for="cInicio">De<input id="cInicio" type="date" min="2003-01-01" max="2099-12-31"></label>
+          <label for="cFim">Até<input id="cFim" type="date" min="2003-01-01" max="2099-12-31"></label>
+        </div>
+        <label class="marca" for="cConta"><input id="cConta" type="checkbox">O primeiro dia já conta</label>
+      </section>
+
+      <section id="p-vencer" role="tabpanel" aria-labelledby="aba-vencer" class="pilha" hidden>
+        <div class="campos">
+          <label for="vDia">Todo dia<input id="vDia" type="text" inputmode="numeric" autocomplete="off"></label>
+          <label for="vVezes">Quantos meses<input id="vVezes" type="text" inputmode="numeric" autocomplete="off"></label>
+        </div>
+        <div class="campos">
+          <label for="vMes">Começa em<select id="vMes"></select></label>
+          <label for="vAno">Ano<input id="vAno" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+        </div>
+      </section>
+
+      <label for="modo" id="l-modo">Se cair em dia não útil<select id="modo"><option value="proximo">passa para o próximo dia útil</option><option value="anterior">volta para o dia útil anterior</option><option value="nenhum">fica no mesmo dia</option></select></label>
+    </div>
+
+    <div class="resposta"><div id="resultado"></div>
+      <div class="linha acoes" id="acoes" hidden><button type="button" class="principal" id="agenda">Baixar para a agenda</button><button type="button" id="copiar">Copiar resultado</button></div>
+    </div>
+
+    <section id="calendario" class="bloco calendario" aria-labelledby="t-cal" hidden>
+      <h2 id="t-cal">O período no calendário</h2>
+      <p class="legenda" id="legenda"></p>
+      <div id="meses" class="meses"></div>
+      <button type="button" id="todos" hidden></button>
+    </section>
+
+    <div class="bloco regras"><h2>O que não é dia útil</h2>
+      <p class="fraco">Domingos e feriados nacionais já estão na conta. Marque o resto conforme o seu caso.</p>
+      <label class="marca" for="carnaval"><input id="carnaval" type="checkbox">Carnaval, segunda e terça (ponto facultativo)</label>
+      <label class="marca" for="corpus"><input id="corpus" type="checkbox">Corpus Christi (ponto facultativo)</label>
+      <label class="marca" for="folgaSabado"><input id="folgaSabado" type="checkbox" checked>Sábado</label>
+      <h3>Feriados da sua cidade ou estado</h3>
+      <ul id="locais" class="locais"></ul>
+      <form id="f-local" class="pilha" novalidate>
+        <div class="campos">
+          <label for="lNome">Nome do feriado<input id="lNome" type="text" maxlength="60" autocomplete="off"></label>
+          <label for="lData">Data<input id="lData" type="date" min="2003-01-01" max="2099-12-31"></label>
+        </div>
+        <label class="marca" for="lTodo"><input id="lTodo" type="checkbox" checked>Repete todo ano</label>
+        <div class="linha"><button type="submit" id="lSalvar">Adicionar feriado</button><button type="button" id="lCancelar" hidden>Cancelar</button></div>
+      </form>
+      <details id="d-ano"><summary>Ver os feriados de um ano</summary>
+        <div class="linha ano"><button type="button" id="anoMenos" aria-label="Ano anterior">-</button><strong id="anoLista"></strong><button type="button" id="anoMais" aria-label="Próximo ano">+</button><button type="button" id="agendaAno">Baixar para a agenda</button></div>
+        <ul id="listaAno" class="datas"></ul>
+      </details>
+    </div>
+  </div>
+
+  <p id="fala" class="so-leitor" role="status"></p>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Prazo de processo na Justiça e prazo de banco têm regras próprias, como o recesso do fórum e os dias sem expediente bancário: confirme com o advogado, o fórum ou o banco. Funciona sem internet: nada do que você digita sai deste aparelho.</p></footer>
+<script src="base/base.js"></script>
+<script src="nucleo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

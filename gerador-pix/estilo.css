@@ -1,0 +1,32 @@
+.grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+fieldset { border: 1px solid var(--linha); border-radius: 6px; background: var(--bloco); padding: 16px; margin: 0 0 16px; min-width: 0; }
+legend { font-weight: 700; padding: 0 6px; }
+fieldset label { margin-bottom: 12px; }
+.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+input:disabled { opacity: .5; }
+[aria-invalid] { border-color: var(--erro) !important; }
+form button.principal { width: 100%; }
+.abas { margin-bottom: 16px; }
+.erro { background: var(--erro-fundo); color: var(--erro); border-radius: 4px; padding: 10px 14px; margin-bottom: 16px; }
+.erro p { margin: 2px 0; }
+.lembrete { color: var(--fraco); }
+.acoes { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-weight: 600; }
+.cartoes { display: grid; gap: 12px; }
+.cartao { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; background: var(--bloco); border: 1px solid var(--linha); border-radius: 6px; padding: 14px; }
+.cartao img { width: 180px; height: 180px; image-rendering: pixelated; background: #fff; }
+.dados { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dados strong { font-size: 1.35rem; }
+.dados span { overflow-wrap: anywhere; }
+.dados code { font-size: .72rem; overflow-wrap: anywhere; color: var(--fraco); margin: 6px 0; }
+.botoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.botoes a { font-weight: 600; min-height: 40px; padding: 8px 14px; border-radius: 4px; border: 1px solid var(--linha); color: var(--texto); text-decoration: none; display: inline-flex; align-items: center; }
+@media (max-width: 760px) { .grade, .dupla { grid-template-columns: minmax(0, 1fr); } .dupla { gap: 0; } }
+@media (max-width: 420px) { .cartao { grid-template-columns: 1fr; } }
+@media print {
+  form, .acoes, .lembrete, .botoes { display: none !important; }
+  .grade { display: block; }
+  .cartoes { grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .cartao { break-inside: avoid; grid-template-columns: 38mm minmax(0, 1fr); padding: 3mm; }
+  .cartao img { width: 38mm; height: 38mm; }
+  .dados code { display: none; }
+}

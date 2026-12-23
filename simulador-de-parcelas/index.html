@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Parcela sem susto</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 29">29</div>
+  <div class="titulo"><h1>Parcela sem susto</h1><p>Veja quanto a compra parcelada custa de verdade e descubra o juro que não está escrito no anúncio.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button><button type="button" id="limpar" class="perigo">Limpar tudo</button></div>
+</div></header>
+<main class="pilha">
+  <section class="bloco produto" aria-label="A compra"><div class="campos">
+    <label for="produto">O que você quer comprar <small>(opcional)</small><input id="produto" type="text" autocomplete="off" maxlength="50"></label>
+    <label for="preco">Preço à vista<input id="preco" type="text" autocomplete="off" inputmode="decimal"></label>
+  </div></section>
+
+  <div class="abas" role="tablist" aria-label="O que você quer saber">
+    <button type="button" role="tab" id="aba-parcela" aria-controls="p-parcela" aria-selected="true">Quanto fica a parcela</button>
+    <button type="button" role="tab" id="aba-juro" aria-controls="p-juro" aria-selected="false">Descobrir o juro</button>
+    <button type="button" role="tab" id="aba-comparar" aria-controls="p-comparar" aria-selected="false">Comparar duas ofertas</button>
+    <button type="button" role="tab" id="aba-guardar" aria-controls="p-guardar" aria-selected="false">Guardar e pagar à vista</button>
+  </div>
+
+  <section id="p-parcela" role="tabpanel" aria-labelledby="aba-parcela" class="pilha">
+    <div class="duas">
+      <div class="bloco"><h2>Condição da loja</h2><div class="pilha">
+        <div class="campos"><label for="entrada">Entrada<input id="entrada" type="text" autocomplete="off" inputmode="decimal"></label><label for="juro">Juros ao mês, em %<input id="juro" type="text" autocomplete="off" inputmode="decimal"></label></div>
+        <div class="campos"><label for="n">Número de parcelas<input id="n" type="text" autocomplete="off" inputmode="numeric"></label><label for="prim">Primeira parcela<select id="prim"><option value="mes">em 30 dias</option><option value="ato">no ato da compra</option></select></label></div>
+        <label for="arrasta">Arraste para mudar o prazo<input id="arrasta" type="range" min="1" max="24" value="1"></label>
+      </div></div>
+      <div><div id="r-parcela"></div><div class="linha acoes"><button type="button" class="principal" data-imagem="parcela">Baixar imagem</button><button type="button" data-copiar="parcela">Copiar resumo</button></div></div>
+    </div>
+    <div id="mais-parcela" class="pilha" hidden>
+      <div class="bloco"><h2 id="t-grafico">A mesma compra, de 1 a 24 vezes</h2>
+        <p class="legenda"><span><i class="cor-preco"></i>Preço à vista</span><span><i class="cor-juros"></i>Juros</span><span class="fraco">Toque numa coluna para escolher o prazo.</span></p>
+        <div id="grafico" class="grafico"></div>
+        <details><summary id="s-prazos">Ver os 24 prazos em tabela</summary><div class="rolagem" id="t-prazos" tabindex="0" role="region" aria-label="Tabela dos prazos"></div></details>
+      </div>
+      <details class="bloco"><summary>Ver parcela por parcela</summary><div class="rolagem" id="t-meses" tabindex="0" role="region" aria-label="Tabela das parcelas"></div></details>
+    </div>
+  </section>
+
+  <section id="p-juro" role="tabpanel" aria-labelledby="aba-juro" hidden>
+    <div class="duas">
+      <div class="bloco"><h2>O que a loja está cobrando</h2><div class="pilha">
+        <div class="campos"><label for="jEntrada">Entrada<input id="jEntrada" type="text" autocomplete="off" inputmode="decimal"></label><label for="jParcela">Valor da parcela<input id="jParcela" type="text" autocomplete="off" inputmode="decimal"></label></div>
+        <div class="campos"><label for="jN">Número de parcelas<input id="jN" type="text" autocomplete="off" inputmode="numeric"></label><label for="jPrim">Primeira parcela<select id="jPrim"><option value="mes">em 30 dias</option><option value="ato">no ato da compra</option></select></label></div>
+        <p class="fraco">Use em cima o menor preço que a loja faz à vista, já com o desconto do Pix. É aí que o juro do "sem juros" aparece.</p>
+      </div></div>
+      <div><div id="r-juro"></div><div class="linha acoes"><button type="button" class="principal" data-imagem="juro">Baixar imagem</button><button type="button" data-copiar="juro">Copiar resumo</button></div></div>
+    </div>
+  </section>
+
+  <section id="p-comparar" role="tabpanel" aria-labelledby="aba-comparar" class="pilha" hidden>
+    <div class="par"><fieldset class="bloco oferta"><legend>Oferta A</legend><div class="campos">
+        <label for="aNome">Loja ou nome<input id="aNome" type="text" autocomplete="off" maxlength="40"></label>
+        <label for="aEntrada">Entrada<input id="aEntrada" type="text" autocomplete="off" inputmode="decimal"></label>
+        <label for="aN">Parcelas<input id="aN" type="text" autocomplete="off" inputmode="numeric"></label>
+        <label for="aParcela">Valor da parcela<input id="aParcela" type="text" autocomplete="off" inputmode="decimal"></label>
+        <label for="aPrim">Primeira parcela<select id="aPrim"><option value="mes">em 30 dias</option><option value="ato">no ato da compra</option></select></label>
+      </div></fieldset><fieldset class="bloco oferta"><legend>Oferta B</legend><div class="campos">
+        <label for="bNome">Loja ou nome<input id="bNome" type="text" autocomplete="off" maxlength="40"></label>
+        <label for="bEntrada">Entrada<input id="bEntrada" type="text" autocomplete="off" inputmode="decimal"></label>
+        <label for="bN">Parcelas<input id="bN" type="text" autocomplete="off" inputmode="numeric"></label>
+        <label for="bParcela">Valor da parcela<input id="bParcela" type="text" autocomplete="off" inputmode="decimal"></label>
+        <label for="bPrim">Primeira parcela<select id="bPrim"><option value="mes">em 30 dias</option><option value="ato">no ato da compra</option></select></label>
+      </div></fieldset></div>
+    <div><div id="r-comparar"></div><div class="linha acoes"><button type="button" class="principal" data-imagem="comparar">Baixar imagem</button><button type="button" data-copiar="comparar">Copiar resumo</button></div></div>
+  </section>
+
+  <section id="p-guardar" role="tabpanel" aria-labelledby="aba-guardar" hidden>
+    <div class="duas">
+      <div class="bloco"><h2>Seu fôlego por mês</h2><div class="campos">
+        <label for="tem">Já tenho guardado<input id="tem" type="text" autocomplete="off" inputmode="decimal"></label><label for="porMes">Consigo guardar por mês<input id="porMes" type="text" autocomplete="off" inputmode="decimal"></label><label for="rende">Rendimento ao mês, em %<input id="rende" type="text" autocomplete="off" inputmode="decimal"><small>Não sabe? Deixe em branco.</small></label>
+      </div></div>
+      <div><div id="r-guardar"></div><div class="linha acoes"><button type="button" class="principal" data-imagem="guardar">Baixar imagem</button><button type="button" data-copiar="guardar">Copiar resumo</button></div></div>
+    </div>
+  </section>
+  <p id="fala" class="so-leitor" role="status"></p>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Isto é uma simulação: não inclui tarifa, seguro nem IOF, e o contrato da loja pode arredondar de outro jeito. Não é conselho financeiro. Funciona sem internet: nada do que você digita sai deste aparelho.</p></footer>
+<script src="base/base.js"></script>
+<script src="nucleo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Planilha limpa</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+  <div class="dia" aria-label="Dia 22">22</div>
+  <div class="titulo"><h1>Planilha limpa</h1><p>Acha CPF errado, telefone torto, data misturada e linha repetida. Você marca o que consertar e vê o antes e depois.</p></div>
+  <div class="topo-acoes"><button type="button" id="exemplo">Ver exemplo</button><button type="button" id="limpar" class="perigo">Limpar tudo</button></div>
+</div></header>
+<main class="pilha">
+  <section class="bloco entrada" id="entrada">
+    <div class="soltar">
+      <h2>Abra a lista</h2>
+      <p>Arraste um arquivo CSV para cá ou escolha no aparelho.</p>
+      <button type="button" class="principal" id="abrir">Abrir arquivo CSV</button>
+      <input type="file" id="arquivo" accept=".csv,.txt,.tsv,text/csv,text/plain" aria-label="Arquivo CSV" hidden>
+    </div>
+    <div class="colar">
+      <label for="colado">Ou cole do Excel</label>
+      <textarea id="colado" placeholder="No Excel: selecione a tabela com os títulos, Ctrl+C. Aqui: Ctrl+V." spellcheck="false" autocomplete="off" aria-describedby="erro"></textarea>
+      <button type="button" id="usar">Ver problemas</button>
+    </div>
+    <p class="nota erro" id="erro" role="alert" hidden></p>
+    <details class="xlsx" id="xlsx"><summary>Seu arquivo é .xlsx?</summary>
+      <ol><li>Abra no Excel e fique na aba que você quer.</li><li>Vá em Arquivo, Salvar como.</li><li>Em "Tipo", escolha <strong>CSV UTF-8 (delimitado por vírgulas)</strong> e salve.</li><li>Abra aqui o arquivo .csv que apareceu. No Google Planilhas: Arquivo, Fazer download, CSV.</li></ol>
+    </details>
+  </section>
+
+  <section id="resultado" class="pilha" hidden>
+    <div class="placar" id="placar" role="status"></div>
+    <p class="fraco ficha"><span id="ficha"></span> <label class="marca"><input type="checkbox" id="tem-titulo"> A primeira linha é título</label></p>
+    <p class="nota alerta" id="aviso-arquivo" hidden></p>
+    <div class="oficina">
+      <div class="bloco consertos">
+        <div class="cabeca"><h2>O que consertar</h2><button type="button" id="todos">Marcar todos</button></div>
+        <div id="geral"></div>
+        <div id="colunas"></div>
+      </div>
+      <div class="lado-tabela">
+        <div class="bloco previa">
+          <div class="cabeca"><h2>Antes e depois</h2><label class="marca"><input type="checkbox" id="so-mudam" checked> Só linhas com mudança ou aviso</label></div>
+          <div class="rolagem" id="rolagem" tabindex="0" role="region" aria-label="Tabela com antes e depois"><table id="tabela"></table></div>
+          <div class="linha paginas"><button type="button" id="volta">Anterior</button><span id="pagina" role="status"></span><button type="button" id="avanca">Próxima</button></div>
+          <p class="legenda fraco"><span><del>antes</del> <ins>depois</ins></span><span><mark>precisa de você</mark></span></p>
+        </div>
+        <div class="bloco baixar">
+          <button type="button" class="principal" id="baixar">Baixar para o Excel</button>
+          <button type="button" id="baixar-comum">Baixar CSV para outro sistema</button>
+          <p class="fraco" id="nota-baixar"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="rodape"><p><a href="../index.html">Ver as 30 ferramentas</a></p><p>Funciona sem internet: a lista não sai deste aparelho nem fica gravada. O arquivo original não é alterado, você baixa uma cópia. Dígito que bate não prova que o CPF existe nem de quem é.</p></footer>
+<script src="base/base.js"></script>
+<script src="nucleo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>
