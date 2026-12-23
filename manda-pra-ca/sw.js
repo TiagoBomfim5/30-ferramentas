@@ -1,5 +1,5 @@
 /* Faz a ferramenta abrir sem sinal na versão da internet. Tenta a rede primeiro, então nunca segura uma versão velha com internet boa. */
-const CAIXA = 'manda-pra-ca-bd7145af33e8', AQUI = new URL('./', self.location).href;
+const CAIXA = 'manda-pra-ca-67485f5f7e32', AQUI = new URL('./', self.location).href;
 const ARQUIVOS = ['index.html', 'estilo.css', 'lexico.js', 'nucleo.js', 'lista.js', 'tela.js', 'base/base.css', 'base/base.js', 'base/archivo.woff2', 'manifesto.webmanifest', 'icone.png'];
 // O leitor de foto tem 2,8 MB: só entra na caixa depois da primeira foto.
 const LEITOR = ['vendor/ocr/ocr.js', 'vendor/ocr/nucleo.js', 'vendor/ocr/idioma-por.js'];
